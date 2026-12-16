@@ -1,0 +1,5424 @@
+{
+  "version": "1.0",
+  "headers": [
+    "recipient",
+    "street",
+    "city",
+    "region",
+    "postcode",
+    "ticket"
+  ],
+  "metrics": {
+    "first": {
+      "ms": 279.4,
+      "tokens": 265.5,
+      "steps": 14.0,
+      "attempts": 6.0
+    },
+    "repeat": {
+      "ms": 260.34,
+      "tokens": 265.5,
+      "steps": 14.0,
+      "attempts": 6.0
+    },
+    "correct": 40,
+    "total": 40,
+    "holds": 4,
+    "reused": 0
+  },
+  "cases": [
+    {
+      "id": "PR-310",
+      "subject": "The export opens as one column",
+      "agent": "Morning",
+      "diagnosis": "Vertical bars separate the fields. A comma reader sees a single column.",
+      "decision": "approved",
+      "source": null,
+      "score": null,
+      "recipe": "delimiter_pipe",
+      "title": "Read pipe-separated fields",
+      "why": "Unique repair. Preview passed. Fixture approval recorded.",
+      "ms": 287.262,
+      "tokens": 265,
+      "steps": 14,
+      "events": [
+        {
+          "name": "Inspect file",
+          "detail": "Vertical bars separate the fields. A comma reader sees a single column.",
+          "ms": 2.501
+        },
+        {
+          "name": "Search Meko",
+          "detail": "0 shared fixes and 1 handbook matches. Only promoted fixes can be reused.",
+          "ms": 155.19
+        },
+        {
+          "name": "Escalate",
+          "detail": "Run the complete handbook check. A new fix needs review.",
+          "ms": 0.007
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Read pipe-separated fields · passed",
+          "ms": 0.167
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Locate the labelled header · a unique standard header was not found",
+          "ms": 0.039
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Decode a legacy Windows export · UTF-8 is valid; legacy decoding is not evidenced",
+          "ms": 0.006
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Remove repeated column headings · no repeated standard header found",
+          "ms": 0.019
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Keep quoted line breaks inside a street field · no embedded line break was found inside a field",
+          "ms": 0.014
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Map legacy field names and ordering · a uniquely mapped legacy heading is not present",
+          "ms": 0.012
+        },
+        {
+          "name": "Check handbook",
+          "detail": "Interpret the file as pipe-separated text, then validate all six columns.",
+          "ms": 125.899
+        },
+        {
+          "name": "Review proof",
+          "detail": "Unique repair. Preview passed. Fixture approval recorded.",
+          "ms": 0.006
+        },
+        {
+          "name": "Prepare proof",
+          "detail": "All mailing references are distinct.",
+          "ms": 0.001
+        },
+        {
+          "name": "Verify preview",
+          "detail": "6 labels · six fields each · independent UTF-8 export check passed.",
+          "ms": 0.003
+        },
+        {
+          "name": "Log ticket",
+          "detail": "conversation_add_message · accepted",
+          "ms": 3.395
+        }
+      ],
+      "sample": [
+        "Éva Byrne · 11",
+        "8 Rua da Figueira",
+        "Braga",
+        "Braga",
+        "4700-001",
+        "PX-2101"
+      ],
+      "rows": 6,
+      "proof": "5791d49862d98362e9b9f46044397bc2ab43cc15a6990a7436995d208b542fad",
+      "contextCharacters": 1057,
+      "lesson": null,
+      "conversation": "e0033d16ded44d9ed661d37a54cedd92",
+      "inputDigest": "8b45db1567fdaa69bbb3cf31bfddb5f0787c741091e2afbe633eb4744d569d10",
+      "attempts": 6,
+      "searchHits": 1,
+      "promotedMatches": 0,
+      "similarityRejected": 5,
+      "family": "pipe-separated",
+      "correct": true
+    },
+    {
+      "id": "PR-311",
+      "subject": "Can you skip the cover lines?",
+      "agent": "Morning",
+      "diagnosis": "Export notes precede the field names. The header starts on line 3.",
+      "decision": "approved",
+      "source": null,
+      "score": null,
+      "recipe": "skip_preamble",
+      "title": "Locate the labelled header",
+      "why": "Unique repair. Preview passed. Fixture approval recorded.",
+      "ms": 347.611,
+      "tokens": 264,
+      "steps": 14,
+      "events": [
+        {
+          "name": "Inspect file",
+          "detail": "Export notes precede the field names. The header starts on line 3.",
+          "ms": 17.088
+        },
+        {
+          "name": "Search Meko",
+          "detail": "0 shared fixes and 1 handbook matches. Only promoted fixes can be reused.",
+          "ms": 178.737
+        },
+        {
+          "name": "Escalate",
+          "detail": "Run the complete handbook check. A new fix needs review.",
+          "ms": 0.005
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Read pipe-separated fields · pipe-separated standard header not found",
+          "ms": 0.04
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Locate the labelled header · passed",
+          "ms": 0.163
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Decode a legacy Windows export · UTF-8 is valid; legacy decoding is not evidenced",
+          "ms": 0.011
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Remove repeated column headings · no repeated standard header found",
+          "ms": 0.038
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Keep quoted line breaks inside a street field · no embedded line break was found inside a field",
+          "ms": 0.027
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Map legacy field names and ordering · a uniquely mapped legacy heading is not present",
+          "ms": 0.018
+        },
+        {
+          "name": "Check handbook",
+          "detail": "Skip preceding notes and begin at the unique row naming the standard columns.",
+          "ms": 140.982
+        },
+        {
+          "name": "Review proof",
+          "detail": "Unique repair. Preview passed. Fixture approval recorded.",
+          "ms": 0.005
+        },
+        {
+          "name": "Prepare proof",
+          "detail": "All mailing references are distinct.",
+          "ms": 0.001
+        },
+        {
+          "name": "Verify preview",
+          "detail": "6 labels · six fields each · independent UTF-8 export check passed.",
+          "ms": 0.002
+        },
+        {
+          "name": "Log ticket",
+          "detail": "conversation_add_message · accepted",
+          "ms": 10.487
+        }
+      ],
+      "sample": [
+        "Éva Byrne · 11",
+        "8 Rua da Figueira",
+        "Braga",
+        "Braga",
+        "4700-001",
+        "PX-3101"
+      ],
+      "rows": 6,
+      "proof": "21c8d099d9ed32bff6252d8ea4b9d07d4f5f2b1f361992b91eb30b5adcb1bf36",
+      "contextCharacters": 1054,
+      "lesson": null,
+      "conversation": "799e98b11dfdf3afe2be03bc4bd708ac",
+      "inputDigest": "f3e8e15f1ea0ba117dd3928a6da12966a24990282e127f9f183d70d6fa908554",
+      "attempts": 6,
+      "searchHits": 1,
+      "promotedMatches": 0,
+      "similarityRejected": 5,
+      "family": "preamble before header",
+      "correct": true
+    },
+    {
+      "id": "PR-312",
+      "subject": "The accents came out wrong",
+      "agent": "Morning",
+      "diagnosis": "Invalid UTF-8. Letters are readable with Windows-1252 encoding.",
+      "decision": "approved",
+      "source": null,
+      "score": null,
+      "recipe": "decode_cp1252",
+      "title": "Decode a legacy Windows export",
+      "why": "Unique repair. Preview passed. Fixture approval recorded.",
+      "ms": 327.051,
+      "tokens": 263,
+      "steps": 14,
+      "events": [
+        {
+          "name": "Inspect file",
+          "detail": "Invalid UTF-8. Letters are readable with Windows-1252 encoding.",
+          "ms": 2.368
+        },
+        {
+          "name": "Search Meko",
+          "detail": "0 shared fixes and 1 handbook matches. Only promoted fixes can be reused.",
+          "ms": 185.947
+        },
+        {
+          "name": "Escalate",
+          "detail": "Run the complete handbook check. A new fix needs review.",
+          "ms": 0.004
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Read pipe-separated fields · 'utf-8' codec can't decode byte 0xc9 in position 46: invalid continuation byte",
+          "ms": 0.019
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Locate the labelled header · 'utf-8' codec can't decode byte 0xc9 in position 46: invalid continuation byte",
+          "ms": 0.006
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Decode a legacy Windows export · passed",
+          "ms": 0.125
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Remove repeated column headings · 'utf-8' codec can't decode byte 0xc9 in position 46: invalid continuation byte",
+          "ms": 0.009
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Keep quoted line breaks inside a street field · 'utf-8' codec can't decode byte 0xc9 in position 46: invalid continuation byte",
+          "ms": 0.005
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Map legacy field names and ordering · 'utf-8' codec can't decode byte 0xc9 in position 46: invalid continuation byte",
+          "ms": 0.004
+        },
+        {
+          "name": "Check handbook",
+          "detail": "Decode Windows-1252 bytes, then parse the standard comma-separated fields.",
+          "ms": 132.693
+        },
+        {
+          "name": "Review proof",
+          "detail": "Unique repair. Preview passed. Fixture approval recorded.",
+          "ms": 0.004
+        },
+        {
+          "name": "Prepare proof",
+          "detail": "All mailing references are distinct.",
+          "ms": 0.001
+        },
+        {
+          "name": "Verify preview",
+          "detail": "6 labels · six fields each · independent UTF-8 export check passed.",
+          "ms": 0.002
+        },
+        {
+          "name": "Log ticket",
+          "detail": "conversation_add_message · accepted",
+          "ms": 5.862
+        }
+      ],
+      "sample": [
+        "Éva Byrne · 11",
+        "8 Rua da Figueira",
+        "Braga",
+        "Braga",
+        "4700-001",
+        "PX-4101"
+      ],
+      "rows": 6,
+      "proof": "0972f58029ea7ecd568e31245683b5805f1f7ff99d19ed213c04ddd4ebb0d454",
+      "contextCharacters": 1052,
+      "lesson": null,
+      "conversation": "5aa6af5ad062239d2b94bed97b19ec2e",
+      "inputDigest": "38d700d614bb7b7e563a2e3e293d24b9c4227a8f5b09b73b44646404122844d2",
+      "attempts": 6,
+      "searchHits": 1,
+      "promotedMatches": 0,
+      "similarityRejected": 5,
+      "family": "legacy Windows encoding",
+      "correct": true
+    },
+    {
+      "id": "PR-313",
+      "subject": "A header would print as a label",
+      "agent": "Morning",
+      "diagnosis": "Repeated header. The column names appear again between addresses.",
+      "decision": "approved",
+      "source": null,
+      "score": null,
+      "recipe": "remove_repeated_header",
+      "title": "Remove repeated column headings",
+      "why": "Unique repair. Preview passed. Fixture approval recorded.",
+      "ms": 244.813,
+      "tokens": 266,
+      "steps": 14,
+      "events": [
+        {
+          "name": "Inspect file",
+          "detail": "Repeated header. The column names appear again between addresses.",
+          "ms": 2.923
+        },
+        {
+          "name": "Search Meko",
+          "detail": "0 shared fixes and 1 handbook matches. Only promoted fixes can be reused.",
+          "ms": 129.919
+        },
+        {
+          "name": "Escalate",
+          "detail": "Run the complete handbook check. A new fix needs review.",
+          "ms": 0.003
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Read pipe-separated fields · pipe-separated standard header not found",
+          "ms": 0.034
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Locate the labelled header · no preamble precedes the standard header",
+          "ms": 0.021
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Decode a legacy Windows export · UTF-8 is valid; legacy decoding is not evidenced",
+          "ms": 0.004
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Remove repeated column headings · passed",
+          "ms": 0.219
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Keep quoted line breaks inside a street field · no embedded line break was found inside a field",
+          "ms": 0.024
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Map legacy field names and ordering · a uniquely mapped legacy heading is not present",
+          "ms": 0.017
+        },
+        {
+          "name": "Check handbook",
+          "detail": "Keep one header row and omit later exact repetitions of that row.",
+          "ms": 109.879
+        },
+        {
+          "name": "Review proof",
+          "detail": "Unique repair. Preview passed. Fixture approval recorded.",
+          "ms": 0.003
+        },
+        {
+          "name": "Prepare proof",
+          "detail": "All mailing references are distinct.",
+          "ms": 0.001
+        },
+        {
+          "name": "Verify preview",
+          "detail": "6 labels · six fields each · independent UTF-8 export check passed.",
+          "ms": 0.002
+        },
+        {
+          "name": "Log ticket",
+          "detail": "conversation_add_message · accepted",
+          "ms": 1.761
+        }
+      ],
+      "sample": [
+        "Éva Byrne · 11",
+        "8 Rua da Figueira",
+        "Braga",
+        "Braga",
+        "4700-001",
+        "PX-5101"
+      ],
+      "rows": 6,
+      "proof": "57603e4c63408897f621d746a47d96efcfec145d5ea01f747dbb504a785ad7a2",
+      "contextCharacters": 1064,
+      "lesson": null,
+      "conversation": "6436cdf8fefec1ad8d161a93b04c96cc",
+      "inputDigest": "d93161ffe858b2395554c838ec7841a202141e9e436e1cd7f0b712917875f571",
+      "attempts": 6,
+      "searchHits": 1,
+      "promotedMatches": 0,
+      "similarityRejected": 5,
+      "family": "repeated middle header",
+      "correct": true
+    },
+    {
+      "id": "PR-314",
+      "subject": "Flat number on a new line broke the count",
+      "agent": "Morning",
+      "diagnosis": "A quoted street address spans multiple physical lines.",
+      "decision": "approved",
+      "source": null,
+      "score": null,
+      "recipe": "preserve_quoted_newlines",
+      "title": "Keep quoted line breaks inside a street field",
+      "why": "Unique repair. Preview passed. Fixture approval recorded.",
+      "ms": 271.545,
+      "tokens": 272,
+      "steps": 14,
+      "events": [
+        {
+          "name": "Inspect file",
+          "detail": "A quoted street address spans multiple physical lines.",
+          "ms": 7.3
+        },
+        {
+          "name": "Search Meko",
+          "detail": "0 shared fixes and 1 handbook matches. Only promoted fixes can be reused.",
+          "ms": 133.867
+        },
+        {
+          "name": "Escalate",
+          "detail": "Run the complete handbook check. A new fix needs review.",
+          "ms": 0.005
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Read pipe-separated fields · pipe-separated standard header not found",
+          "ms": 0.032
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Locate the labelled header · no preamble precedes the standard header",
+          "ms": 0.02
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Decode a legacy Windows export · UTF-8 is valid; legacy decoding is not evidenced",
+          "ms": 0.004
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Remove repeated column headings · no repeated standard header found",
+          "ms": 0.032
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Keep quoted line breaks inside a street field · passed",
+          "ms": 0.1
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Map legacy field names and ordering · a uniquely mapped legacy heading is not present",
+          "ms": 0.027
+        },
+        {
+          "name": "Check handbook",
+          "detail": "Parse quoted CSV records with newline preservation and validate each logical row.",
+          "ms": 128.527
+        },
+        {
+          "name": "Review proof",
+          "detail": "Unique repair. Preview passed. Fixture approval recorded.",
+          "ms": 0.005
+        },
+        {
+          "name": "Prepare proof",
+          "detail": "All mailing references are distinct.",
+          "ms": 0.001
+        },
+        {
+          "name": "Verify preview",
+          "detail": "6 labels · six fields each · independent UTF-8 export check passed.",
+          "ms": 0.002
+        },
+        {
+          "name": "Log ticket",
+          "detail": "conversation_add_message · accepted",
+          "ms": 1.621
+        }
+      ],
+      "sample": [
+        "Éva Byrne · 11",
+        "8 Rua da Figueira\r\nApartment 1\r\nPostal doorway",
+        "Braga",
+        "Braga",
+        "4700-001",
+        "PX-6101"
+      ],
+      "rows": 6,
+      "proof": "b774b215ff6cb3a23de4e85d3d790f21ad9de09c74683dd1d2ba39029bbe2e54",
+      "contextCharacters": 1087,
+      "lesson": null,
+      "conversation": "33ee4ee3607f5303aaa4bfda8d809bf9",
+      "inputDigest": "b774b215ff6cb3a23de4e85d3d790f21ad9de09c74683dd1d2ba39029bbe2e54",
+      "attempts": 6,
+      "searchHits": 1,
+      "promotedMatches": 0,
+      "similarityRejected": 5,
+      "family": "quoted street line breaks",
+      "correct": true
+    },
+    {
+      "id": "PR-315",
+      "subject": "Our legacy export puts the reference first",
+      "agent": "Morning",
+      "diagnosis": "The form uses older column names in a different order.",
+      "decision": "approved",
+      "source": null,
+      "score": null,
+      "recipe": "map_legacy_columns",
+      "title": "Map legacy field names and ordering",
+      "why": "Unique repair. Preview passed. Fixture approval recorded.",
+      "ms": 263.056,
+      "tokens": 267,
+      "steps": 14,
+      "events": [
+        {
+          "name": "Inspect file",
+          "detail": "The form uses older column names in a different order.",
+          "ms": 3.291
+        },
+        {
+          "name": "Search Meko",
+          "detail": "0 shared fixes and 1 handbook matches. Only promoted fixes can be reused.",
+          "ms": 149.536
+        },
+        {
+          "name": "Escalate",
+          "detail": "Run the complete handbook check. A new fix needs review.",
+          "ms": 0.004
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Read pipe-separated fields · pipe-separated standard header not found",
+          "ms": 0.067
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Locate the labelled header · a unique standard header was not found",
+          "ms": 0.066
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Decode a legacy Windows export · UTF-8 is valid; legacy decoding is not evidenced",
+          "ms": 0.005
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Remove repeated column headings · no repeated standard header found",
+          "ms": 0.03
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Keep quoted line breaks inside a street field · no embedded line break was found inside a field",
+          "ms": 0.019
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Map legacy field names and ordering · passed",
+          "ms": 0.114
+        },
+        {
+          "name": "Check handbook",
+          "detail": "Use the unique supported legacy aliases to reorder fields into the standard layout.",
+          "ms": 104.564
+        },
+        {
+          "name": "Review proof",
+          "detail": "Unique repair. Preview passed. Fixture approval recorded.",
+          "ms": 0.003
+        },
+        {
+          "name": "Prepare proof",
+          "detail": "All mailing references are distinct.",
+          "ms": 0.001
+        },
+        {
+          "name": "Verify preview",
+          "detail": "6 labels · six fields each · independent UTF-8 export check passed.",
+          "ms": 0.002
+        },
+        {
+          "name": "Log ticket",
+          "detail": "conversation_add_message · accepted",
+          "ms": 5.353
+        }
+      ],
+      "sample": [
+        "Éva Byrne · 11",
+        "8 Rua da Figueira",
+        "Braga",
+        "Braga",
+        "4700-001",
+        "PX-7101"
+      ],
+      "rows": 6,
+      "proof": "d66bd3dd414e32455630e93704b85f67bb236f69361c577627ee54bbe106358d",
+      "contextCharacters": 1067,
+      "lesson": null,
+      "conversation": "93d69d62f7dfdb078c0290cc99d77f2e",
+      "inputDigest": "e16ea57f1958c127c29d0cac30f18b17c552c96b6fac3396757f184d720017b4",
+      "attempts": 6,
+      "searchHits": 1,
+      "promotedMatches": 0,
+      "similarityRejected": 5,
+      "family": "reordered legacy aliases",
+      "correct": true
+    },
+    {
+      "id": "PR-316",
+      "subject": "My address lines are joined by bars",
+      "agent": "Evening",
+      "diagnosis": "Vertical bars separate the fields. A comma reader sees a single column.",
+      "decision": "approved",
+      "source": null,
+      "score": null,
+      "recipe": "delimiter_pipe",
+      "title": "Read pipe-separated fields",
+      "why": "Unique repair. Preview passed. Fixture approval recorded.",
+      "ms": 204.643,
+      "tokens": 265,
+      "steps": 14,
+      "events": [
+        {
+          "name": "Inspect file",
+          "detail": "Vertical bars separate the fields. A comma reader sees a single column.",
+          "ms": 1.919
+        },
+        {
+          "name": "Search Meko",
+          "detail": "0 shared fixes and 1 handbook matches. Only promoted fixes can be reused.",
+          "ms": 124.992
+        },
+        {
+          "name": "Escalate",
+          "detail": "Run the complete handbook check. A new fix needs review.",
+          "ms": 0.003
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Read pipe-separated fields · passed",
+          "ms": 0.136
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Locate the labelled header · a unique standard header was not found",
+          "ms": 0.052
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Decode a legacy Windows export · UTF-8 is valid; legacy decoding is not evidenced",
+          "ms": 0.005
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Remove repeated column headings · no repeated standard header found",
+          "ms": 0.024
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Keep quoted line breaks inside a street field · no embedded line break was found inside a field",
+          "ms": 0.043
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Map legacy field names and ordering · a uniquely mapped legacy heading is not present",
+          "ms": 0.023
+        },
+        {
+          "name": "Check handbook",
+          "detail": "Interpret the file as pipe-separated text, then validate all six columns.",
+          "ms": 75.212
+        },
+        {
+          "name": "Review proof",
+          "detail": "Unique repair. Preview passed. Fixture approval recorded.",
+          "ms": 0.004
+        },
+        {
+          "name": "Prepare proof",
+          "detail": "All mailing references are distinct.",
+          "ms": 0.001
+        },
+        {
+          "name": "Verify preview",
+          "detail": "6 labels · six fields each · independent UTF-8 export check passed.",
+          "ms": 0.002
+        },
+        {
+          "name": "Log ticket",
+          "detail": "conversation_add_message · accepted",
+          "ms": 2.225
+        }
+      ],
+      "sample": [
+        "Éva Byrne · 21",
+        "8 Rua da Figueira",
+        "Braga",
+        "Braga",
+        "4700-001",
+        "PX-2201"
+      ],
+      "rows": 6,
+      "proof": "de9d357ebf48be43d31fdb5428468e62aba3ff39b4143b93d4a6fde514a0829f",
+      "contextCharacters": 1057,
+      "lesson": null,
+      "conversation": "34daf68120fde4136f6a191c6a6048ef",
+      "inputDigest": "024ee49e4c965a95d56231cccd1a7cfe4ba344a59e3062530ff71432de2b1e06",
+      "attempts": 6,
+      "searchHits": 1,
+      "promotedMatches": 0,
+      "similarityRejected": 5,
+      "family": "pipe-separated",
+      "correct": true
+    },
+    {
+      "id": "PR-317",
+      "subject": "The export starts with a report title",
+      "agent": "Evening",
+      "diagnosis": "Export notes precede the field names. The header starts on line 4.",
+      "decision": "approved",
+      "source": null,
+      "score": null,
+      "recipe": "skip_preamble",
+      "title": "Locate the labelled header",
+      "why": "Unique repair. Preview passed. Fixture approval recorded.",
+      "ms": 280.363,
+      "tokens": 264,
+      "steps": 14,
+      "events": [
+        {
+          "name": "Inspect file",
+          "detail": "Export notes precede the field names. The header starts on line 4.",
+          "ms": 2.3
+        },
+        {
+          "name": "Search Meko",
+          "detail": "0 shared fixes and 1 handbook matches. Only promoted fixes can be reused.",
+          "ms": 151.788
+        },
+        {
+          "name": "Escalate",
+          "detail": "Run the complete handbook check. A new fix needs review.",
+          "ms": 0.005
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Read pipe-separated fields · pipe-separated standard header not found",
+          "ms": 0.034
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Locate the labelled header · passed",
+          "ms": 0.137
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Decode a legacy Windows export · UTF-8 is valid; legacy decoding is not evidenced",
+          "ms": 0.006
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Remove repeated column headings · no repeated standard header found",
+          "ms": 0.042
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Keep quoted line breaks inside a street field · no embedded line break was found inside a field",
+          "ms": 0.053
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Map legacy field names and ordering · a uniquely mapped legacy heading is not present",
+          "ms": 0.017
+        },
+        {
+          "name": "Check handbook",
+          "detail": "Skip preceding notes and begin at the unique row naming the standard columns.",
+          "ms": 122.372
+        },
+        {
+          "name": "Review proof",
+          "detail": "Unique repair. Preview passed. Fixture approval recorded.",
+          "ms": 0.003
+        },
+        {
+          "name": "Prepare proof",
+          "detail": "All mailing references are distinct.",
+          "ms": 0.001
+        },
+        {
+          "name": "Verify preview",
+          "detail": "6 labels · six fields each · independent UTF-8 export check passed.",
+          "ms": 0.002
+        },
+        {
+          "name": "Log ticket",
+          "detail": "conversation_add_message · accepted",
+          "ms": 3.597
+        }
+      ],
+      "sample": [
+        "Éva Byrne · 21",
+        "8 Rua da Figueira",
+        "Braga",
+        "Braga",
+        "4700-001",
+        "PX-3201"
+      ],
+      "rows": 6,
+      "proof": "5ef7e51db93ba94abb468ced8835b0ee3e53df135e5185b07a6ac99997276f75",
+      "contextCharacters": 1054,
+      "lesson": null,
+      "conversation": "9a29ed3181ea0b604dc0bb4769897b2e",
+      "inputDigest": "159aec66d0daed26f366451400b445e6d96ed9e89a3a3ed5e0dc8f7eb49ab8bf",
+      "attempts": 6,
+      "searchHits": 1,
+      "promotedMatches": 0,
+      "similarityRejected": 5,
+      "family": "preamble before header",
+      "correct": true
+    },
+    {
+      "id": "PR-318",
+      "subject": "Names look garbled in this older export",
+      "agent": "Evening",
+      "diagnosis": "Invalid UTF-8. Letters are readable with Windows-1252 encoding.",
+      "decision": "approved",
+      "source": null,
+      "score": null,
+      "recipe": "decode_cp1252",
+      "title": "Decode a legacy Windows export",
+      "why": "Unique repair. Preview passed. Fixture approval recorded.",
+      "ms": 356.279,
+      "tokens": 263,
+      "steps": 14,
+      "events": [
+        {
+          "name": "Inspect file",
+          "detail": "Invalid UTF-8. Letters are readable with Windows-1252 encoding.",
+          "ms": 2.032
+        },
+        {
+          "name": "Search Meko",
+          "detail": "0 shared fixes and 1 handbook matches. Only promoted fixes can be reused.",
+          "ms": 144.707
+        },
+        {
+          "name": "Escalate",
+          "detail": "Run the complete handbook check. A new fix needs review.",
+          "ms": 0.004
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Read pipe-separated fields · 'utf-8' codec can't decode byte 0xc9 in position 46: invalid continuation byte",
+          "ms": 0.018
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Locate the labelled header · 'utf-8' codec can't decode byte 0xc9 in position 46: invalid continuation byte",
+          "ms": 0.005
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Decode a legacy Windows export · passed",
+          "ms": 0.117
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Remove repeated column headings · 'utf-8' codec can't decode byte 0xc9 in position 46: invalid continuation byte",
+          "ms": 0.011
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Keep quoted line breaks inside a street field · 'utf-8' codec can't decode byte 0xc9 in position 46: invalid continuation byte",
+          "ms": 0.005
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Map legacy field names and ordering · 'utf-8' codec can't decode byte 0xc9 in position 46: invalid continuation byte",
+          "ms": 0.004
+        },
+        {
+          "name": "Check handbook",
+          "detail": "Decode Windows-1252 bytes, then parse the standard comma-separated fields.",
+          "ms": 201.916
+        },
+        {
+          "name": "Review proof",
+          "detail": "Unique repair. Preview passed. Fixture approval recorded.",
+          "ms": 0.004
+        },
+        {
+          "name": "Prepare proof",
+          "detail": "All mailing references are distinct.",
+          "ms": 0.001
+        },
+        {
+          "name": "Verify preview",
+          "detail": "6 labels · six fields each · independent UTF-8 export check passed.",
+          "ms": 0.002
+        },
+        {
+          "name": "Log ticket",
+          "detail": "conversation_add_message · accepted",
+          "ms": 7.451
+        }
+      ],
+      "sample": [
+        "Éva Byrne · 21",
+        "8 Rua da Figueira",
+        "Braga",
+        "Braga",
+        "4700-001",
+        "PX-4201"
+      ],
+      "rows": 6,
+      "proof": "056c19e6215d60064d2f512503f5f582a88dfb2b5dc514a4d0738005da896e4c",
+      "contextCharacters": 1052,
+      "lesson": null,
+      "conversation": "42a5475e0cb047d6b4bff00c2b4b27e5",
+      "inputDigest": "81381c7ea13daf6ded9d703e12e3de1693f3ca22fb6177b2249c09717913e881",
+      "attempts": 6,
+      "searchHits": 1,
+      "promotedMatches": 0,
+      "similarityRejected": 5,
+      "family": "legacy Windows encoding",
+      "correct": true
+    },
+    {
+      "id": "PR-319",
+      "subject": "There are column names between people",
+      "agent": "Evening",
+      "diagnosis": "Repeated header. The column names appear again between addresses.",
+      "decision": "approved",
+      "source": null,
+      "score": null,
+      "recipe": "remove_repeated_header",
+      "title": "Remove repeated column headings",
+      "why": "Unique repair. Preview passed. Fixture approval recorded.",
+      "ms": 236.441,
+      "tokens": 266,
+      "steps": 14,
+      "events": [
+        {
+          "name": "Inspect file",
+          "detail": "Repeated header. The column names appear again between addresses.",
+          "ms": 2.405
+        },
+        {
+          "name": "Search Meko",
+          "detail": "0 shared fixes and 1 handbook matches. Only promoted fixes can be reused.",
+          "ms": 123.492
+        },
+        {
+          "name": "Escalate",
+          "detail": "Run the complete handbook check. A new fix needs review.",
+          "ms": 0.003
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Read pipe-separated fields · pipe-separated standard header not found",
+          "ms": 0.03
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Locate the labelled header · no preamble precedes the standard header",
+          "ms": 0.02
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Decode a legacy Windows export · UTF-8 is valid; legacy decoding is not evidenced",
+          "ms": 0.004
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Remove repeated column headings · passed",
+          "ms": 0.165
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Keep quoted line breaks inside a street field · no embedded line break was found inside a field",
+          "ms": 0.024
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Map legacy field names and ordering · a uniquely mapped legacy heading is not present",
+          "ms": 0.017
+        },
+        {
+          "name": "Check handbook",
+          "detail": "Keep one header row and omit later exact repetitions of that row.",
+          "ms": 104.341
+        },
+        {
+          "name": "Review proof",
+          "detail": "Unique repair. Preview passed. Fixture approval recorded.",
+          "ms": 0.005
+        },
+        {
+          "name": "Prepare proof",
+          "detail": "All mailing references are distinct.",
+          "ms": 0.001
+        },
+        {
+          "name": "Verify preview",
+          "detail": "6 labels · six fields each · independent UTF-8 export check passed.",
+          "ms": 0.002
+        },
+        {
+          "name": "Log ticket",
+          "detail": "conversation_add_message · accepted",
+          "ms": 5.931
+        }
+      ],
+      "sample": [
+        "Éva Byrne · 21",
+        "8 Rua da Figueira",
+        "Braga",
+        "Braga",
+        "4700-001",
+        "PX-5201"
+      ],
+      "rows": 6,
+      "proof": "fa1ce19e488abeebeb30b072c8fd61b1c3cec3ce27f3344e20b8d19e5d5945f7",
+      "contextCharacters": 1064,
+      "lesson": null,
+      "conversation": "05333ab6c349265b87b3380c0cb3020f",
+      "inputDigest": "63ca4731585acbd7e0502aaf6376f6318e48301bad7bc029166713ddb9efdec4",
+      "attempts": 6,
+      "searchHits": 1,
+      "promotedMatches": 0,
+      "similarityRejected": 5,
+      "family": "repeated middle header",
+      "correct": true
+    },
+    {
+      "id": "PR-320",
+      "subject": "The street wraps onto another row",
+      "agent": "Evening",
+      "diagnosis": "A quoted street address spans multiple physical lines.",
+      "decision": "approved",
+      "source": null,
+      "score": null,
+      "recipe": "preserve_quoted_newlines",
+      "title": "Keep quoted line breaks inside a street field",
+      "why": "Unique repair. Preview passed. Fixture approval recorded.",
+      "ms": 293.596,
+      "tokens": 272,
+      "steps": 14,
+      "events": [
+        {
+          "name": "Inspect file",
+          "detail": "A quoted street address spans multiple physical lines.",
+          "ms": 2.306
+        },
+        {
+          "name": "Search Meko",
+          "detail": "0 shared fixes and 1 handbook matches. Only promoted fixes can be reused.",
+          "ms": 148.437
+        },
+        {
+          "name": "Escalate",
+          "detail": "Run the complete handbook check. A new fix needs review.",
+          "ms": 0.005
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Read pipe-separated fields · pipe-separated standard header not found",
+          "ms": 0.043
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Locate the labelled header · no preamble precedes the standard header",
+          "ms": 0.025
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Decode a legacy Windows export · UTF-8 is valid; legacy decoding is not evidenced",
+          "ms": 0.005
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Remove repeated column headings · no repeated standard header found",
+          "ms": 0.043
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Keep quoted line breaks inside a street field · passed",
+          "ms": 0.157
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Map legacy field names and ordering · a uniquely mapped legacy heading is not present",
+          "ms": 0.028
+        },
+        {
+          "name": "Check handbook",
+          "detail": "Parse quoted CSV records with newline preservation and validate each logical row.",
+          "ms": 140.765
+        },
+        {
+          "name": "Review proof",
+          "detail": "Unique repair. Preview passed. Fixture approval recorded.",
+          "ms": 0.004
+        },
+        {
+          "name": "Prepare proof",
+          "detail": "All mailing references are distinct.",
+          "ms": 0.001
+        },
+        {
+          "name": "Verify preview",
+          "detail": "6 labels · six fields each · independent UTF-8 export check passed.",
+          "ms": 0.002
+        },
+        {
+          "name": "Log ticket",
+          "detail": "conversation_add_message · accepted",
+          "ms": 1.773
+        }
+      ],
+      "sample": [
+        "Éva Byrne · 21",
+        "8 Rua da Figueira\r\nApartment 2\r\nPostal doorway",
+        "Braga",
+        "Braga",
+        "4700-001",
+        "PX-6201"
+      ],
+      "rows": 6,
+      "proof": "b499545f23b7e216010b4762a39aa9b0d1dd6253b4a051dc33d6bdfe98fc7b3c",
+      "contextCharacters": 1087,
+      "lesson": null,
+      "conversation": "eb6312ea9872dfb03d811a8eeeaa0a81",
+      "inputDigest": "b499545f23b7e216010b4762a39aa9b0d1dd6253b4a051dc33d6bdfe98fc7b3c",
+      "attempts": 6,
+      "searchHits": 1,
+      "promotedMatches": 0,
+      "similarityRejected": 5,
+      "family": "quoted street line breaks",
+      "correct": true
+    },
+    {
+      "id": "PR-321",
+      "subject": "The column names changed since our update",
+      "agent": "Evening",
+      "diagnosis": "The form uses older column names in a different order.",
+      "decision": "approved",
+      "source": null,
+      "score": null,
+      "recipe": "map_legacy_columns",
+      "title": "Map legacy field names and ordering",
+      "why": "Unique repair. Preview passed. Fixture approval recorded.",
+      "ms": 238.765,
+      "tokens": 267,
+      "steps": 14,
+      "events": [
+        {
+          "name": "Inspect file",
+          "detail": "The form uses older column names in a different order.",
+          "ms": 2.935
+        },
+        {
+          "name": "Search Meko",
+          "detail": "0 shared fixes and 1 handbook matches. Only promoted fixes can be reused.",
+          "ms": 125.723
+        },
+        {
+          "name": "Escalate",
+          "detail": "Run the complete handbook check. A new fix needs review.",
+          "ms": 0.003
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Read pipe-separated fields · pipe-separated standard header not found",
+          "ms": 0.03
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Locate the labelled header · a unique standard header was not found",
+          "ms": 0.053
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Decode a legacy Windows export · UTF-8 is valid; legacy decoding is not evidenced",
+          "ms": 0.005
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Remove repeated column headings · no repeated standard header found",
+          "ms": 0.029
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Keep quoted line breaks inside a street field · no embedded line break was found inside a field",
+          "ms": 0.018
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Map legacy field names and ordering · passed",
+          "ms": 0.114
+        },
+        {
+          "name": "Check handbook",
+          "detail": "Use the unique supported legacy aliases to reorder fields into the standard layout.",
+          "ms": 102.826
+        },
+        {
+          "name": "Review proof",
+          "detail": "Unique repair. Preview passed. Fixture approval recorded.",
+          "ms": 0.003
+        },
+        {
+          "name": "Prepare proof",
+          "detail": "All mailing references are distinct.",
+          "ms": 0.001
+        },
+        {
+          "name": "Verify preview",
+          "detail": "6 labels · six fields each · independent UTF-8 export check passed.",
+          "ms": 0.002
+        },
+        {
+          "name": "Log ticket",
+          "detail": "conversation_add_message · accepted",
+          "ms": 7.019
+        }
+      ],
+      "sample": [
+        "Éva Byrne · 21",
+        "8 Rua da Figueira",
+        "Braga",
+        "Braga",
+        "4700-001",
+        "PX-7201"
+      ],
+      "rows": 6,
+      "proof": "e6a1ecaa91a721d1772c0a3d2727a652a2e75587fd8278c1eb8bdc19a9afe449",
+      "contextCharacters": 1067,
+      "lesson": null,
+      "conversation": "cebd3b1a27e5ca94a096b43dfec14a43",
+      "inputDigest": "94a2f3d47284124f9d32f0db74c832d722108b64e3fd1127597c7690da3c1e0c",
+      "attempts": 6,
+      "searchHits": 1,
+      "promotedMatches": 0,
+      "similarityRejected": 5,
+      "family": "reordered legacy aliases",
+      "correct": true
+    },
+    {
+      "id": "PR-322",
+      "subject": "Why is there only one field?",
+      "agent": "Evening",
+      "diagnosis": "Vertical bars separate the fields. A comma reader sees a single column.",
+      "decision": "approved",
+      "source": null,
+      "score": null,
+      "recipe": "delimiter_pipe",
+      "title": "Read pipe-separated fields",
+      "why": "Unique repair. Preview passed. Fixture approval recorded.",
+      "ms": 330.034,
+      "tokens": 265,
+      "steps": 14,
+      "events": [
+        {
+          "name": "Inspect file",
+          "detail": "Vertical bars separate the fields. A comma reader sees a single column.",
+          "ms": 3.733
+        },
+        {
+          "name": "Search Meko",
+          "detail": "0 shared fixes and 1 handbook matches. Only promoted fixes can be reused.",
+          "ms": 195.663
+        },
+        {
+          "name": "Escalate",
+          "detail": "Run the complete handbook check. A new fix needs review.",
+          "ms": 0.003
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Read pipe-separated fields · passed",
+          "ms": 0.118
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Locate the labelled header · a unique standard header was not found",
+          "ms": 0.036
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Decode a legacy Windows export · UTF-8 is valid; legacy decoding is not evidenced",
+          "ms": 0.009
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Remove repeated column headings · no repeated standard header found",
+          "ms": 0.024
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Keep quoted line breaks inside a street field · no embedded line break was found inside a field",
+          "ms": 0.014
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Map legacy field names and ordering · a uniquely mapped legacy heading is not present",
+          "ms": 0.012
+        },
+        {
+          "name": "Check handbook",
+          "detail": "Interpret the file as pipe-separated text, then validate all six columns.",
+          "ms": 124.419
+        },
+        {
+          "name": "Review proof",
+          "detail": "Unique repair. Preview passed. Fixture approval recorded.",
+          "ms": 0.003
+        },
+        {
+          "name": "Prepare proof",
+          "detail": "All mailing references are distinct.",
+          "ms": 0.001
+        },
+        {
+          "name": "Verify preview",
+          "detail": "6 labels · six fields each · independent UTF-8 export check passed.",
+          "ms": 0.002
+        },
+        {
+          "name": "Log ticket",
+          "detail": "conversation_add_message · accepted",
+          "ms": 5.995
+        }
+      ],
+      "sample": [
+        "Éva Byrne · 31",
+        "8 Rua da Figueira",
+        "Braga",
+        "Braga",
+        "4700-001",
+        "PX-2301"
+      ],
+      "rows": 6,
+      "proof": "2a6dbbdc2575496301aa66fd2f21b9527d64730132fa13c2c431d3a6f88cab6a",
+      "contextCharacters": 1057,
+      "lesson": null,
+      "conversation": "af5c011fc7477f7ec74b9825aa0dcc01",
+      "inputDigest": "93f73eb4283be5a02dfac886a3910caccb6d8b597bf017191accd7aa420bc4cf",
+      "attempts": 6,
+      "searchHits": 1,
+      "promotedMatches": 0,
+      "similarityRejected": 5,
+      "family": "pipe-separated",
+      "correct": true
+    },
+    {
+      "id": "PR-323",
+      "subject": "The heading is halfway down the file",
+      "agent": "Evening",
+      "diagnosis": "Export notes precede the field names. The header starts on line 5.",
+      "decision": "approved",
+      "source": null,
+      "score": null,
+      "recipe": "skip_preamble",
+      "title": "Locate the labelled header",
+      "why": "Unique repair. Preview passed. Fixture approval recorded.",
+      "ms": 223.872,
+      "tokens": 264,
+      "steps": 14,
+      "events": [
+        {
+          "name": "Inspect file",
+          "detail": "Export notes precede the field names. The header starts on line 5.",
+          "ms": 2.333
+        },
+        {
+          "name": "Search Meko",
+          "detail": "0 shared fixes and 1 handbook matches. Only promoted fixes can be reused.",
+          "ms": 123.62
+        },
+        {
+          "name": "Escalate",
+          "detail": "Run the complete handbook check. A new fix needs review.",
+          "ms": 0.004
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Read pipe-separated fields · pipe-separated standard header not found",
+          "ms": 0.033
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Locate the labelled header · passed",
+          "ms": 0.155
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Decode a legacy Windows export · UTF-8 is valid; legacy decoding is not evidenced",
+          "ms": 0.008
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Remove repeated column headings · no repeated standard header found",
+          "ms": 0.031
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Keep quoted line breaks inside a street field · no embedded line break was found inside a field",
+          "ms": 0.02
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Map legacy field names and ordering · a uniquely mapped legacy heading is not present",
+          "ms": 0.014
+        },
+        {
+          "name": "Check handbook",
+          "detail": "Skip preceding notes and begin at the unique row naming the standard columns.",
+          "ms": 95.898
+        },
+        {
+          "name": "Review proof",
+          "detail": "Unique repair. Preview passed. Fixture approval recorded.",
+          "ms": 0.004
+        },
+        {
+          "name": "Prepare proof",
+          "detail": "All mailing references are distinct.",
+          "ms": 0.001
+        },
+        {
+          "name": "Verify preview",
+          "detail": "6 labels · six fields each · independent UTF-8 export check passed.",
+          "ms": 0.002
+        },
+        {
+          "name": "Log ticket",
+          "detail": "conversation_add_message · accepted",
+          "ms": 1.748
+        }
+      ],
+      "sample": [
+        "Éva Byrne · 31",
+        "8 Rua da Figueira",
+        "Braga",
+        "Braga",
+        "4700-001",
+        "PX-3301"
+      ],
+      "rows": 6,
+      "proof": "f7f77e9d04e06f6960247c5baabf3768be3864adec38f41168a4654b28df71ad",
+      "contextCharacters": 1054,
+      "lesson": null,
+      "conversation": "33bba63d9c7f51a5c912bebfc3155c22",
+      "inputDigest": "1c87f20c6e7b3b5709af63fc1b8fa23e7feb37cac0cd7d1c4c66640b16a6a481",
+      "attempts": 6,
+      "searchHits": 1,
+      "promotedMatches": 0,
+      "similarityRejected": 5,
+      "family": "preamble before header",
+      "correct": true
+    },
+    {
+      "id": "PR-324",
+      "subject": "Our office PC exported unreadable characters",
+      "agent": "Evening",
+      "diagnosis": "Invalid UTF-8. Letters are readable with Windows-1252 encoding.",
+      "decision": "approved",
+      "source": null,
+      "score": null,
+      "recipe": "decode_cp1252",
+      "title": "Decode a legacy Windows export",
+      "why": "Unique repair. Preview passed. Fixture approval recorded.",
+      "ms": 254.877,
+      "tokens": 263,
+      "steps": 14,
+      "events": [
+        {
+          "name": "Inspect file",
+          "detail": "Invalid UTF-8. Letters are readable with Windows-1252 encoding.",
+          "ms": 2.026
+        },
+        {
+          "name": "Search Meko",
+          "detail": "0 shared fixes and 1 handbook matches. Only promoted fixes can be reused.",
+          "ms": 141.615
+        },
+        {
+          "name": "Escalate",
+          "detail": "Run the complete handbook check. A new fix needs review.",
+          "ms": 0.005
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Read pipe-separated fields · 'utf-8' codec can't decode byte 0xc9 in position 46: invalid continuation byte",
+          "ms": 0.023
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Locate the labelled header · 'utf-8' codec can't decode byte 0xc9 in position 46: invalid continuation byte",
+          "ms": 0.005
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Decode a legacy Windows export · passed",
+          "ms": 0.121
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Remove repeated column headings · 'utf-8' codec can't decode byte 0xc9 in position 46: invalid continuation byte",
+          "ms": 0.007
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Keep quoted line breaks inside a street field · 'utf-8' codec can't decode byte 0xc9 in position 46: invalid continuation byte",
+          "ms": 0.004
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Map legacy field names and ordering · 'utf-8' codec can't decode byte 0xc9 in position 46: invalid continuation byte",
+          "ms": 0.004
+        },
+        {
+          "name": "Check handbook",
+          "detail": "Decode Windows-1252 bytes, then parse the standard comma-separated fields.",
+          "ms": 109.154
+        },
+        {
+          "name": "Review proof",
+          "detail": "Unique repair. Preview passed. Fixture approval recorded.",
+          "ms": 0.003
+        },
+        {
+          "name": "Prepare proof",
+          "detail": "All mailing references are distinct.",
+          "ms": 0.001
+        },
+        {
+          "name": "Verify preview",
+          "detail": "6 labels · six fields each · independent UTF-8 export check passed.",
+          "ms": 0.002
+        },
+        {
+          "name": "Log ticket",
+          "detail": "conversation_add_message · accepted",
+          "ms": 1.904
+        }
+      ],
+      "sample": [
+        "Éva Byrne · 31",
+        "8 Rua da Figueira",
+        "Braga",
+        "Braga",
+        "4700-001",
+        "PX-4301"
+      ],
+      "rows": 6,
+      "proof": "5c636133330582b38310147b5abdbeadd10e45694dc64ef4162ef93a98f83a16",
+      "contextCharacters": 1052,
+      "lesson": null,
+      "conversation": "55785f00748af0001ea06dfd8260ee81",
+      "inputDigest": "11557ee4d116e3ea96f96b12a42bf5fed5d459a139a227e4aff40fa9bbb88641",
+      "attempts": 6,
+      "searchHits": 1,
+      "promotedMatches": 0,
+      "similarityRejected": 5,
+      "family": "legacy Windows encoding",
+      "correct": true
+    },
+    {
+      "id": "PR-325",
+      "subject": "One label just reads recipient",
+      "agent": "Evening",
+      "diagnosis": "Repeated header. The column names appear again between addresses.",
+      "decision": "approved",
+      "source": null,
+      "score": null,
+      "recipe": "remove_repeated_header",
+      "title": "Remove repeated column headings",
+      "why": "Unique repair. Preview passed. Fixture approval recorded.",
+      "ms": 242.137,
+      "tokens": 266,
+      "steps": 14,
+      "events": [
+        {
+          "name": "Inspect file",
+          "detail": "Repeated header. The column names appear again between addresses.",
+          "ms": 6.631
+        },
+        {
+          "name": "Search Meko",
+          "detail": "0 shared fixes and 1 handbook matches. Only promoted fixes can be reused.",
+          "ms": 114.931
+        },
+        {
+          "name": "Escalate",
+          "detail": "Run the complete handbook check. A new fix needs review.",
+          "ms": 0.004
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Read pipe-separated fields · pipe-separated standard header not found",
+          "ms": 0.03
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Locate the labelled header · no preamble precedes the standard header",
+          "ms": 0.02
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Decode a legacy Windows export · UTF-8 is valid; legacy decoding is not evidenced",
+          "ms": 0.004
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Remove repeated column headings · passed",
+          "ms": 0.144
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Keep quoted line breaks inside a street field · no embedded line break was found inside a field",
+          "ms": 0.024
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Map legacy field names and ordering · a uniquely mapped legacy heading is not present",
+          "ms": 0.029
+        },
+        {
+          "name": "Check handbook",
+          "detail": "Keep one header row and omit later exact repetitions of that row.",
+          "ms": 118.362
+        },
+        {
+          "name": "Review proof",
+          "detail": "Unique repair. Preview passed. Fixture approval recorded.",
+          "ms": 0.004
+        },
+        {
+          "name": "Prepare proof",
+          "detail": "All mailing references are distinct.",
+          "ms": 0.001
+        },
+        {
+          "name": "Verify preview",
+          "detail": "6 labels · six fields each · independent UTF-8 export check passed.",
+          "ms": 0.002
+        },
+        {
+          "name": "Log ticket",
+          "detail": "conversation_add_message · accepted",
+          "ms": 1.951
+        }
+      ],
+      "sample": [
+        "Éva Byrne · 31",
+        "8 Rua da Figueira",
+        "Braga",
+        "Braga",
+        "4700-001",
+        "PX-5301"
+      ],
+      "rows": 6,
+      "proof": "1b3366b6af7cf90e37c799a9d9b570c5db1319821cdf082bc4239a26d1ee444e",
+      "contextCharacters": 1064,
+      "lesson": null,
+      "conversation": "69a4c88b58da2100e129c70e645c1a3a",
+      "inputDigest": "2ec4c191f3e9ef70bb6112d0d1976cbd04ddc507a08186326731afd58380692b",
+      "attempts": 6,
+      "searchHits": 1,
+      "promotedMatches": 0,
+      "similarityRejected": 5,
+      "family": "repeated middle header",
+      "correct": true
+    },
+    {
+      "id": "PR-326",
+      "subject": "An address is printed across several labels",
+      "agent": "Evening",
+      "diagnosis": "A quoted street address spans multiple physical lines.",
+      "decision": "approved",
+      "source": null,
+      "score": null,
+      "recipe": "preserve_quoted_newlines",
+      "title": "Keep quoted line breaks inside a street field",
+      "why": "Unique repair. Preview passed. Fixture approval recorded.",
+      "ms": 290.133,
+      "tokens": 272,
+      "steps": 14,
+      "events": [
+        {
+          "name": "Inspect file",
+          "detail": "A quoted street address spans multiple physical lines.",
+          "ms": 2.113
+        },
+        {
+          "name": "Search Meko",
+          "detail": "0 shared fixes and 1 handbook matches. Only promoted fixes can be reused.",
+          "ms": 123.161
+        },
+        {
+          "name": "Escalate",
+          "detail": "Run the complete handbook check. A new fix needs review.",
+          "ms": 0.004
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Read pipe-separated fields · pipe-separated standard header not found",
+          "ms": 0.035
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Locate the labelled header · no preamble precedes the standard header",
+          "ms": 0.051
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Decode a legacy Windows export · UTF-8 is valid; legacy decoding is not evidenced",
+          "ms": 0.009
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Remove repeated column headings · no repeated standard header found",
+          "ms": 0.05
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Keep quoted line breaks inside a street field · passed",
+          "ms": 0.337
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Map legacy field names and ordering · a uniquely mapped legacy heading is not present",
+          "ms": 0.073
+        },
+        {
+          "name": "Check handbook",
+          "detail": "Parse quoted CSV records with newline preservation and validate each logical row.",
+          "ms": 162.613
+        },
+        {
+          "name": "Review proof",
+          "detail": "Unique repair. Preview passed. Fixture approval recorded.",
+          "ms": 0.005
+        },
+        {
+          "name": "Prepare proof",
+          "detail": "All mailing references are distinct.",
+          "ms": 0.001
+        },
+        {
+          "name": "Verify preview",
+          "detail": "6 labels · six fields each · independent UTF-8 export check passed.",
+          "ms": 0.002
+        },
+        {
+          "name": "Log ticket",
+          "detail": "conversation_add_message · accepted",
+          "ms": 1.676
+        }
+      ],
+      "sample": [
+        "Éva Byrne · 31",
+        "8 Rua da Figueira\r\nApartment 3\r\nPostal doorway",
+        "Braga",
+        "Braga",
+        "4700-001",
+        "PX-6301"
+      ],
+      "rows": 6,
+      "proof": "d2cd354e63fb6f576d5ec59a9a84d02d8f37a647fa4b1c92445ac8211b0a6f64",
+      "contextCharacters": 1087,
+      "lesson": null,
+      "conversation": "24b5b2625e57c349649eb3b11c4ad950",
+      "inputDigest": "d2cd354e63fb6f576d5ec59a9a84d02d8f37a647fa4b1c92445ac8211b0a6f64",
+      "attempts": 6,
+      "searchHits": 1,
+      "promotedMatches": 0,
+      "similarityRejected": 5,
+      "family": "quoted street line breaks",
+      "correct": true
+    },
+    {
+      "id": "PR-327",
+      "subject": "The address fields came out in a different order",
+      "agent": "Evening",
+      "diagnosis": "The form uses older column names in a different order.",
+      "decision": "approved",
+      "source": null,
+      "score": null,
+      "recipe": "map_legacy_columns",
+      "title": "Map legacy field names and ordering",
+      "why": "Unique repair. Preview passed. Fixture approval recorded.",
+      "ms": 267.426,
+      "tokens": 267,
+      "steps": 14,
+      "events": [
+        {
+          "name": "Inspect file",
+          "detail": "The form uses older column names in a different order.",
+          "ms": 2.834
+        },
+        {
+          "name": "Search Meko",
+          "detail": "0 shared fixes and 1 handbook matches. Only promoted fixes can be reused.",
+          "ms": 132.861
+        },
+        {
+          "name": "Escalate",
+          "detail": "Run the complete handbook check. A new fix needs review.",
+          "ms": 0.003
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Read pipe-separated fields · pipe-separated standard header not found",
+          "ms": 0.035
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Locate the labelled header · a unique standard header was not found",
+          "ms": 0.062
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Decode a legacy Windows export · UTF-8 is valid; legacy decoding is not evidenced",
+          "ms": 0.005
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Remove repeated column headings · no repeated standard header found",
+          "ms": 0.03
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Keep quoted line breaks inside a street field · no embedded line break was found inside a field",
+          "ms": 0.018
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Map legacy field names and ordering · passed",
+          "ms": 0.11
+        },
+        {
+          "name": "Check handbook",
+          "detail": "Use the unique supported legacy aliases to reorder fields into the standard layout.",
+          "ms": 129.149
+        },
+        {
+          "name": "Review proof",
+          "detail": "Unique repair. Preview passed. Fixture approval recorded.",
+          "ms": 0.005
+        },
+        {
+          "name": "Prepare proof",
+          "detail": "All mailing references are distinct.",
+          "ms": 0.001
+        },
+        {
+          "name": "Verify preview",
+          "detail": "6 labels · six fields each · independent UTF-8 export check passed.",
+          "ms": 0.002
+        },
+        {
+          "name": "Log ticket",
+          "detail": "conversation_add_message · accepted",
+          "ms": 2.309
+        }
+      ],
+      "sample": [
+        "Éva Byrne · 31",
+        "8 Rua da Figueira",
+        "Braga",
+        "Braga",
+        "4700-001",
+        "PX-7301"
+      ],
+      "rows": 6,
+      "proof": "8571967dcdbf74c69c22c711537ece1b7309ebe218092eb4403be0090cf3d6ec",
+      "contextCharacters": 1067,
+      "lesson": null,
+      "conversation": "9614c9cac3e488e8c436514b058b8ec0",
+      "inputDigest": "30532210c8cc32b85867de47ec22a54efb40e082cace25657a32085f45b178f1",
+      "attempts": 6,
+      "searchHits": 1,
+      "promotedMatches": 0,
+      "similarityRejected": 5,
+      "family": "reordered legacy aliases",
+      "correct": true
+    },
+    {
+      "id": "PR-328",
+      "subject": "Our data has vertical stripes between fields",
+      "agent": "Evening",
+      "diagnosis": "Vertical bars separate the fields. A comma reader sees a single column.",
+      "decision": "approved",
+      "source": null,
+      "score": null,
+      "recipe": "delimiter_pipe",
+      "title": "Read pipe-separated fields",
+      "why": "Unique repair. Preview passed. Fixture approval recorded.",
+      "ms": 255.765,
+      "tokens": 265,
+      "steps": 14,
+      "events": [
+        {
+          "name": "Inspect file",
+          "detail": "Vertical bars separate the fields. A comma reader sees a single column.",
+          "ms": 2.742
+        },
+        {
+          "name": "Search Meko",
+          "detail": "0 shared fixes and 1 handbook matches. Only promoted fixes can be reused.",
+          "ms": 131.646
+        },
+        {
+          "name": "Escalate",
+          "detail": "Run the complete handbook check. A new fix needs review.",
+          "ms": 0.004
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Read pipe-separated fields · passed",
+          "ms": 0.128
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Locate the labelled header · a unique standard header was not found",
+          "ms": 0.036
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Decode a legacy Windows export · UTF-8 is valid; legacy decoding is not evidenced",
+          "ms": 0.004
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Remove repeated column headings · no repeated standard header found",
+          "ms": 0.018
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Keep quoted line breaks inside a street field · no embedded line break was found inside a field",
+          "ms": 0.013
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Map legacy field names and ordering · a uniquely mapped legacy heading is not present",
+          "ms": 0.012
+        },
+        {
+          "name": "Check handbook",
+          "detail": "Interpret the file as pipe-separated text, then validate all six columns.",
+          "ms": 119.337
+        },
+        {
+          "name": "Review proof",
+          "detail": "Unique repair. Preview passed. Fixture approval recorded.",
+          "ms": 0.004
+        },
+        {
+          "name": "Prepare proof",
+          "detail": "All mailing references are distinct.",
+          "ms": 0.001
+        },
+        {
+          "name": "Verify preview",
+          "detail": "6 labels · six fields each · independent UTF-8 export check passed.",
+          "ms": 0.002
+        },
+        {
+          "name": "Log ticket",
+          "detail": "conversation_add_message · accepted",
+          "ms": 1.818
+        }
+      ],
+      "sample": [
+        "Éva Byrne · 41",
+        "8 Rua da Figueira",
+        "Braga",
+        "Braga",
+        "4700-001",
+        "PX-2401"
+      ],
+      "rows": 6,
+      "proof": "18fcf81ac44b5e4b61b24ae0bd160bb51ff71393714b14da80788b979c0e6eb5",
+      "contextCharacters": 1057,
+      "lesson": null,
+      "conversation": "ae6b33fe78069707535b874483a7a328",
+      "inputDigest": "8e5b1d5dd1867703b4e2bb04c3c61fb70742560a338515f21693427cd761d302",
+      "attempts": 6,
+      "searchHits": 1,
+      "promotedMatches": 0,
+      "similarityRejected": 5,
+      "family": "pipe-separated",
+      "correct": true
+    },
+    {
+      "id": "PR-329",
+      "subject": "Can you get past these export notes?",
+      "agent": "Evening",
+      "diagnosis": "Export notes precede the field names. The header starts on line 3.",
+      "decision": "approved",
+      "source": null,
+      "score": null,
+      "recipe": "skip_preamble",
+      "title": "Locate the labelled header",
+      "why": "Unique repair. Preview passed. Fixture approval recorded.",
+      "ms": 245.711,
+      "tokens": 264,
+      "steps": 14,
+      "events": [
+        {
+          "name": "Inspect file",
+          "detail": "Export notes precede the field names. The header starts on line 3.",
+          "ms": 2.1
+        },
+        {
+          "name": "Search Meko",
+          "detail": "0 shared fixes and 1 handbook matches. Only promoted fixes can be reused.",
+          "ms": 133.96
+        },
+        {
+          "name": "Escalate",
+          "detail": "Run the complete handbook check. A new fix needs review.",
+          "ms": 0.004
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Read pipe-separated fields · pipe-separated standard header not found",
+          "ms": 0.032
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Locate the labelled header · passed",
+          "ms": 0.123
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Decode a legacy Windows export · UTF-8 is valid; legacy decoding is not evidenced",
+          "ms": 0.006
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Remove repeated column headings · no repeated standard header found",
+          "ms": 0.029
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Keep quoted line breaks inside a street field · no embedded line break was found inside a field",
+          "ms": 0.019
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Map legacy field names and ordering · a uniquely mapped legacy heading is not present",
+          "ms": 0.014
+        },
+        {
+          "name": "Check handbook",
+          "detail": "Skip preceding notes and begin at the unique row naming the standard columns.",
+          "ms": 106.317
+        },
+        {
+          "name": "Review proof",
+          "detail": "Unique repair. Preview passed. Fixture approval recorded.",
+          "ms": 0.003
+        },
+        {
+          "name": "Prepare proof",
+          "detail": "All mailing references are distinct.",
+          "ms": 0.001
+        },
+        {
+          "name": "Verify preview",
+          "detail": "6 labels · six fields each · independent UTF-8 export check passed.",
+          "ms": 0.002
+        },
+        {
+          "name": "Log ticket",
+          "detail": "conversation_add_message · accepted",
+          "ms": 3.101
+        }
+      ],
+      "sample": [
+        "Éva Byrne · 41",
+        "8 Rua da Figueira",
+        "Braga",
+        "Braga",
+        "4700-001",
+        "PX-3401"
+      ],
+      "rows": 6,
+      "proof": "d616b4efcd493773a5087e4901528689849b2afb6216a372406fb7107baa5788",
+      "contextCharacters": 1054,
+      "lesson": null,
+      "conversation": "13233995482ea9865e44e4658e457276",
+      "inputDigest": "450c29654ec5fe8cb7c67ab696d54a338b9d4935705ae80a9bd5e9e7125594e8",
+      "attempts": 6,
+      "searchHits": 1,
+      "promotedMatches": 0,
+      "similarityRejected": 5,
+      "family": "preamble before header",
+      "correct": true
+    },
+    {
+      "id": "PR-330",
+      "subject": "The old label tool broke the Irish letters",
+      "agent": "Evening",
+      "diagnosis": "Invalid UTF-8. Letters are readable with Windows-1252 encoding.",
+      "decision": "approved",
+      "source": null,
+      "score": null,
+      "recipe": "decode_cp1252",
+      "title": "Decode a legacy Windows export",
+      "why": "Unique repair. Preview passed. Fixture approval recorded.",
+      "ms": 245.863,
+      "tokens": 263,
+      "steps": 14,
+      "events": [
+        {
+          "name": "Inspect file",
+          "detail": "Invalid UTF-8. Letters are readable with Windows-1252 encoding.",
+          "ms": 3.16
+        },
+        {
+          "name": "Search Meko",
+          "detail": "0 shared fixes and 1 handbook matches. Only promoted fixes can be reused.",
+          "ms": 116.218
+        },
+        {
+          "name": "Escalate",
+          "detail": "Run the complete handbook check. A new fix needs review.",
+          "ms": 0.004
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Read pipe-separated fields · 'utf-8' codec can't decode byte 0xc9 in position 46: invalid continuation byte",
+          "ms": 0.019
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Locate the labelled header · 'utf-8' codec can't decode byte 0xc9 in position 46: invalid continuation byte",
+          "ms": 0.005
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Decode a legacy Windows export · passed",
+          "ms": 0.114
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Remove repeated column headings · 'utf-8' codec can't decode byte 0xc9 in position 46: invalid continuation byte",
+          "ms": 0.008
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Keep quoted line breaks inside a street field · 'utf-8' codec can't decode byte 0xc9 in position 46: invalid continuation byte",
+          "ms": 0.055
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Map legacy field names and ordering · 'utf-8' codec can't decode byte 0xc9 in position 46: invalid continuation byte",
+          "ms": 0.012
+        },
+        {
+          "name": "Check handbook",
+          "detail": "Decode Windows-1252 bytes, then parse the standard comma-separated fields.",
+          "ms": 123.689
+        },
+        {
+          "name": "Review proof",
+          "detail": "Unique repair. Preview passed. Fixture approval recorded.",
+          "ms": 0.004
+        },
+        {
+          "name": "Prepare proof",
+          "detail": "All mailing references are distinct.",
+          "ms": 0.001
+        },
+        {
+          "name": "Verify preview",
+          "detail": "6 labels · six fields each · independent UTF-8 export check passed.",
+          "ms": 0.002
+        },
+        {
+          "name": "Log ticket",
+          "detail": "conversation_add_message · accepted",
+          "ms": 2.571
+        }
+      ],
+      "sample": [
+        "Éva Byrne · 41",
+        "8 Rua da Figueira",
+        "Braga",
+        "Braga",
+        "4700-001",
+        "PX-4401"
+      ],
+      "rows": 6,
+      "proof": "2e3d24ee9890bb381ea78aafba3e43e663ce386d44dbe04e24be0583208411ab",
+      "contextCharacters": 1052,
+      "lesson": null,
+      "conversation": "21fce61f6d5e3d5ad7d65808c5e39139",
+      "inputDigest": "e6ecbd06ac2f18aac2a9fa938287eb5e54940eaa42c51a69910ba404e9f6b29b",
+      "attempts": 6,
+      "searchHits": 1,
+      "promotedMatches": 0,
+      "similarityRejected": 5,
+      "family": "legacy Windows encoding",
+      "correct": true
+    },
+    {
+      "id": "PR-331",
+      "subject": "Joining two exports duplicated the labels row",
+      "agent": "Evening",
+      "diagnosis": "Repeated header. The column names appear again between addresses.",
+      "decision": "approved",
+      "source": null,
+      "score": null,
+      "recipe": "remove_repeated_header",
+      "title": "Remove repeated column headings",
+      "why": "Unique repair. Preview passed. Fixture approval recorded.",
+      "ms": 274.428,
+      "tokens": 266,
+      "steps": 14,
+      "events": [
+        {
+          "name": "Inspect file",
+          "detail": "Repeated header. The column names appear again between addresses.",
+          "ms": 6.202
+        },
+        {
+          "name": "Search Meko",
+          "detail": "0 shared fixes and 1 handbook matches. Only promoted fixes can be reused.",
+          "ms": 148.376
+        },
+        {
+          "name": "Escalate",
+          "detail": "Run the complete handbook check. A new fix needs review.",
+          "ms": 0.005
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Read pipe-separated fields · pipe-separated standard header not found",
+          "ms": 0.032
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Locate the labelled header · no preamble precedes the standard header",
+          "ms": 0.02
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Decode a legacy Windows export · UTF-8 is valid; legacy decoding is not evidenced",
+          "ms": 0.004
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Remove repeated column headings · passed",
+          "ms": 0.133
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Keep quoted line breaks inside a street field · no embedded line break was found inside a field",
+          "ms": 0.024
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Map legacy field names and ordering · a uniquely mapped legacy heading is not present",
+          "ms": 0.027
+        },
+        {
+          "name": "Check handbook",
+          "detail": "Keep one header row and omit later exact repetitions of that row.",
+          "ms": 116.894
+        },
+        {
+          "name": "Review proof",
+          "detail": "Unique repair. Preview passed. Fixture approval recorded.",
+          "ms": 0.003
+        },
+        {
+          "name": "Prepare proof",
+          "detail": "All mailing references are distinct.",
+          "ms": 0.001
+        },
+        {
+          "name": "Verify preview",
+          "detail": "6 labels · six fields each · independent UTF-8 export check passed.",
+          "ms": 0.002
+        },
+        {
+          "name": "Log ticket",
+          "detail": "conversation_add_message · accepted",
+          "ms": 2.703
+        }
+      ],
+      "sample": [
+        "Éva Byrne · 41",
+        "8 Rua da Figueira",
+        "Braga",
+        "Braga",
+        "4700-001",
+        "PX-5401"
+      ],
+      "rows": 6,
+      "proof": "e25e7ce0927f9f52e8731c4ddcd2aed7445bb0aacf5c5d164b8777250040ffbf",
+      "contextCharacters": 1064,
+      "lesson": null,
+      "conversation": "48d10f5fcb23bb0bff5c9bee1620303a",
+      "inputDigest": "1bb10db6892e52d0917786e5106f2bdbabbf8c6e4fa4e08d5085eb7655b6aeed",
+      "attempts": 6,
+      "searchHits": 1,
+      "promotedMatches": 0,
+      "similarityRejected": 5,
+      "family": "repeated middle header",
+      "correct": true
+    },
+    {
+      "id": "PR-332",
+      "subject": "My quoted field has several lines",
+      "agent": "Evening",
+      "diagnosis": "A quoted street address spans multiple physical lines.",
+      "decision": "approved",
+      "source": null,
+      "score": null,
+      "recipe": "preserve_quoted_newlines",
+      "title": "Keep quoted line breaks inside a street field",
+      "why": "Unique repair. Preview passed. Fixture approval recorded.",
+      "ms": 275.377,
+      "tokens": 272,
+      "steps": 14,
+      "events": [
+        {
+          "name": "Inspect file",
+          "detail": "A quoted street address spans multiple physical lines.",
+          "ms": 1.901
+        },
+        {
+          "name": "Search Meko",
+          "detail": "0 shared fixes and 1 handbook matches. Only promoted fixes can be reused.",
+          "ms": 130.109
+        },
+        {
+          "name": "Escalate",
+          "detail": "Run the complete handbook check. A new fix needs review.",
+          "ms": 0.006
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Read pipe-separated fields · pipe-separated standard header not found",
+          "ms": 0.049
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Locate the labelled header · no preamble precedes the standard header",
+          "ms": 0.024
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Decode a legacy Windows export · UTF-8 is valid; legacy decoding is not evidenced",
+          "ms": 0.004
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Remove repeated column headings · no repeated standard header found",
+          "ms": 0.036
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Keep quoted line breaks inside a street field · passed",
+          "ms": 0.119
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Map legacy field names and ordering · a uniquely mapped legacy heading is not present",
+          "ms": 0.032
+        },
+        {
+          "name": "Check handbook",
+          "detail": "Parse quoted CSV records with newline preservation and validate each logical row.",
+          "ms": 136.035
+        },
+        {
+          "name": "Review proof",
+          "detail": "Unique repair. Preview passed. Fixture approval recorded.",
+          "ms": 0.004
+        },
+        {
+          "name": "Prepare proof",
+          "detail": "All mailing references are distinct.",
+          "ms": 0.001
+        },
+        {
+          "name": "Verify preview",
+          "detail": "6 labels · six fields each · independent UTF-8 export check passed.",
+          "ms": 0.004
+        },
+        {
+          "name": "Log ticket",
+          "detail": "conversation_add_message · accepted",
+          "ms": 7.049
+        }
+      ],
+      "sample": [
+        "Éva Byrne · 41",
+        "8 Rua da Figueira\r\nApartment 4\r\nPostal doorway",
+        "Braga",
+        "Braga",
+        "4700-001",
+        "PX-6401"
+      ],
+      "rows": 6,
+      "proof": "819e9ad3508acdbe4197e7ece2baa0f8d785a6e11198de53879749590f3c9947",
+      "contextCharacters": 1087,
+      "lesson": null,
+      "conversation": "b6a960c226193b35d2e7661be36bc8e4",
+      "inputDigest": "819e9ad3508acdbe4197e7ece2baa0f8d785a6e11198de53879749590f3c9947",
+      "attempts": 6,
+      "searchHits": 1,
+      "promotedMatches": 0,
+      "similarityRejected": 5,
+      "family": "quoted street line breaks",
+      "correct": true
+    },
+    {
+      "id": "PR-333",
+      "subject": "The old county and town headers are unrecognised",
+      "agent": "Evening",
+      "diagnosis": "The form uses older column names in a different order.",
+      "decision": "approved",
+      "source": null,
+      "score": null,
+      "recipe": "map_legacy_columns",
+      "title": "Map legacy field names and ordering",
+      "why": "Unique repair. Preview passed. Fixture approval recorded.",
+      "ms": 228.272,
+      "tokens": 267,
+      "steps": 14,
+      "events": [
+        {
+          "name": "Inspect file",
+          "detail": "The form uses older column names in a different order.",
+          "ms": 3.351
+        },
+        {
+          "name": "Search Meko",
+          "detail": "0 shared fixes and 1 handbook matches. Only promoted fixes can be reused.",
+          "ms": 111.806
+        },
+        {
+          "name": "Escalate",
+          "detail": "Run the complete handbook check. A new fix needs review.",
+          "ms": 0.004
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Read pipe-separated fields · pipe-separated standard header not found",
+          "ms": 0.031
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Locate the labelled header · a unique standard header was not found",
+          "ms": 0.054
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Decode a legacy Windows export · UTF-8 is valid; legacy decoding is not evidenced",
+          "ms": 0.004
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Remove repeated column headings · no repeated standard header found",
+          "ms": 0.029
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Keep quoted line breaks inside a street field · no embedded line break was found inside a field",
+          "ms": 0.018
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Map legacy field names and ordering · passed",
+          "ms": 0.101
+        },
+        {
+          "name": "Check handbook",
+          "detail": "Use the unique supported legacy aliases to reorder fields into the standard layout.",
+          "ms": 110.678
+        },
+        {
+          "name": "Review proof",
+          "detail": "Unique repair. Preview passed. Fixture approval recorded.",
+          "ms": 0.004
+        },
+        {
+          "name": "Prepare proof",
+          "detail": "All mailing references are distinct.",
+          "ms": 0.001
+        },
+        {
+          "name": "Verify preview",
+          "detail": "6 labels · six fields each · independent UTF-8 export check passed.",
+          "ms": 0.002
+        },
+        {
+          "name": "Log ticket",
+          "detail": "conversation_add_message · accepted",
+          "ms": 2.185
+        }
+      ],
+      "sample": [
+        "Éva Byrne · 41",
+        "8 Rua da Figueira",
+        "Braga",
+        "Braga",
+        "4700-001",
+        "PX-7401"
+      ],
+      "rows": 6,
+      "proof": "ac25b95d8bd5a03f53ae79a39cea76f04334b55ae629f48490ca4f492c6c6af3",
+      "contextCharacters": 1067,
+      "lesson": null,
+      "conversation": "85af31d4e73ac70c82b6556e969adc54",
+      "inputDigest": "252b3adfac16a34b4f1b0a29c4dcf2f9cfa90df809390939dd2c285aa1f36fa8",
+      "attempts": 6,
+      "searchHits": 1,
+      "promotedMatches": 0,
+      "similarityRejected": 5,
+      "family": "reordered legacy aliases",
+      "correct": true
+    },
+    {
+      "id": "PR-334",
+      "subject": "The importer puts every value into the name box",
+      "agent": "Evening",
+      "diagnosis": "Vertical bars separate the fields. A comma reader sees a single column.",
+      "decision": "approved",
+      "source": null,
+      "score": null,
+      "recipe": "delimiter_pipe",
+      "title": "Read pipe-separated fields",
+      "why": "Unique repair. Preview passed. Fixture approval recorded.",
+      "ms": 278.225,
+      "tokens": 265,
+      "steps": 14,
+      "events": [
+        {
+          "name": "Inspect file",
+          "detail": "Vertical bars separate the fields. A comma reader sees a single column.",
+          "ms": 11.47
+        },
+        {
+          "name": "Search Meko",
+          "detail": "0 shared fixes and 1 handbook matches. Only promoted fixes can be reused.",
+          "ms": 137.34
+        },
+        {
+          "name": "Escalate",
+          "detail": "Run the complete handbook check. A new fix needs review.",
+          "ms": 0.005
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Read pipe-separated fields · passed",
+          "ms": 0.142
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Locate the labelled header · a unique standard header was not found",
+          "ms": 0.038
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Decode a legacy Windows export · UTF-8 is valid; legacy decoding is not evidenced",
+          "ms": 0.005
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Remove repeated column headings · no repeated standard header found",
+          "ms": 0.024
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Keep quoted line breaks inside a street field · no embedded line break was found inside a field",
+          "ms": 0.023
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Map legacy field names and ordering · a uniquely mapped legacy heading is not present",
+          "ms": 0.017
+        },
+        {
+          "name": "Check handbook",
+          "detail": "Interpret the file as pipe-separated text, then validate all six columns.",
+          "ms": 127.471
+        },
+        {
+          "name": "Review proof",
+          "detail": "Unique repair. Preview passed. Fixture approval recorded.",
+          "ms": 0.004
+        },
+        {
+          "name": "Prepare proof",
+          "detail": "All mailing references are distinct.",
+          "ms": 0.001
+        },
+        {
+          "name": "Verify preview",
+          "detail": "6 labels · six fields each · independent UTF-8 export check passed.",
+          "ms": 0.002
+        },
+        {
+          "name": "Log ticket",
+          "detail": "conversation_add_message · accepted",
+          "ms": 1.68
+        }
+      ],
+      "sample": [
+        "Éva Byrne · 51",
+        "8 Rua da Figueira",
+        "Braga",
+        "Braga",
+        "4700-001",
+        "PX-2501"
+      ],
+      "rows": 6,
+      "proof": "a7cf193283f9e6ef7c6f163c28c65cb8b611173b2eaa804971f7ea9775e5a020",
+      "contextCharacters": 1057,
+      "lesson": null,
+      "conversation": "191092ad53aadacc1799e34e217ebd59",
+      "inputDigest": "1956892631875afdb733f75701ba0144f85a5f948d6d01ac11283fc7908b8db8",
+      "attempts": 6,
+      "searchHits": 1,
+      "promotedMatches": 0,
+      "similarityRejected": 5,
+      "family": "pipe-separated",
+      "correct": true
+    },
+    {
+      "id": "PR-335",
+      "subject": "My first row is a print batch note",
+      "agent": "Evening",
+      "diagnosis": "Export notes precede the field names. The header starts on line 4.",
+      "decision": "approved",
+      "source": null,
+      "score": null,
+      "recipe": "skip_preamble",
+      "title": "Locate the labelled header",
+      "why": "Unique repair. Preview passed. Fixture approval recorded.",
+      "ms": 244.739,
+      "tokens": 264,
+      "steps": 14,
+      "events": [
+        {
+          "name": "Inspect file",
+          "detail": "Export notes precede the field names. The header starts on line 4.",
+          "ms": 2.58
+        },
+        {
+          "name": "Search Meko",
+          "detail": "0 shared fixes and 1 handbook matches. Only promoted fixes can be reused.",
+          "ms": 141.369
+        },
+        {
+          "name": "Escalate",
+          "detail": "Run the complete handbook check. A new fix needs review.",
+          "ms": 0.004
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Read pipe-separated fields · pipe-separated standard header not found",
+          "ms": 0.033
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Locate the labelled header · passed",
+          "ms": 0.131
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Decode a legacy Windows export · UTF-8 is valid; legacy decoding is not evidenced",
+          "ms": 0.01
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Remove repeated column headings · no repeated standard header found",
+          "ms": 0.037
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Keep quoted line breaks inside a street field · no embedded line break was found inside a field",
+          "ms": 0.02
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Map legacy field names and ordering · a uniquely mapped legacy heading is not present",
+          "ms": 0.014
+        },
+        {
+          "name": "Check handbook",
+          "detail": "Skip preceding notes and begin at the unique row naming the standard columns.",
+          "ms": 98.602
+        },
+        {
+          "name": "Review proof",
+          "detail": "Unique repair. Preview passed. Fixture approval recorded.",
+          "ms": 0.004
+        },
+        {
+          "name": "Prepare proof",
+          "detail": "All mailing references are distinct.",
+          "ms": 0.001
+        },
+        {
+          "name": "Verify preview",
+          "detail": "6 labels · six fields each · independent UTF-8 export check passed.",
+          "ms": 0.002
+        },
+        {
+          "name": "Log ticket",
+          "detail": "conversation_add_message · accepted",
+          "ms": 1.93
+        }
+      ],
+      "sample": [
+        "Éva Byrne · 51",
+        "8 Rua da Figueira",
+        "Braga",
+        "Braga",
+        "4700-001",
+        "PX-3501"
+      ],
+      "rows": 6,
+      "proof": "e9b6e501f6190d2668ac8cfae759bf836a9832bd1b4acf773f0c81c0c71f2e12",
+      "contextCharacters": 1054,
+      "lesson": null,
+      "conversation": "0a1f00e34a3683236bbacba66e7282a1",
+      "inputDigest": "5c052927a483d59ef2d4bd376135d2f7fd3d28947362230bec19e9636aced304",
+      "attempts": 6,
+      "searchHits": 1,
+      "promotedMatches": 0,
+      "similarityRejected": 5,
+      "family": "preamble before header",
+      "correct": true
+    },
+    {
+      "id": "PR-336",
+      "subject": "The import fails at the first accented name",
+      "agent": "Evening",
+      "diagnosis": "Invalid UTF-8. Letters are readable with Windows-1252 encoding.",
+      "decision": "approved",
+      "source": null,
+      "score": null,
+      "recipe": "decode_cp1252",
+      "title": "Decode a legacy Windows export",
+      "why": "Unique repair. Preview passed. Fixture approval recorded.",
+      "ms": 272.827,
+      "tokens": 263,
+      "steps": 14,
+      "events": [
+        {
+          "name": "Inspect file",
+          "detail": "Invalid UTF-8. Letters are readable with Windows-1252 encoding.",
+          "ms": 1.851
+        },
+        {
+          "name": "Search Meko",
+          "detail": "0 shared fixes and 1 handbook matches. Only promoted fixes can be reused.",
+          "ms": 132.111
+        },
+        {
+          "name": "Escalate",
+          "detail": "Run the complete handbook check. A new fix needs review.",
+          "ms": 0.004
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Read pipe-separated fields · 'utf-8' codec can't decode byte 0xc9 in position 46: invalid continuation byte",
+          "ms": 0.021
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Locate the labelled header · 'utf-8' codec can't decode byte 0xc9 in position 46: invalid continuation byte",
+          "ms": 0.005
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Decode a legacy Windows export · passed",
+          "ms": 0.12
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Remove repeated column headings · 'utf-8' codec can't decode byte 0xc9 in position 46: invalid continuation byte",
+          "ms": 0.008
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Keep quoted line breaks inside a street field · 'utf-8' codec can't decode byte 0xc9 in position 46: invalid continuation byte",
+          "ms": 0.004
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Map legacy field names and ordering · 'utf-8' codec can't decode byte 0xc9 in position 46: invalid continuation byte",
+          "ms": 0.004
+        },
+        {
+          "name": "Check handbook",
+          "detail": "Decode Windows-1252 bytes, then parse the standard comma-separated fields.",
+          "ms": 136.781
+        },
+        {
+          "name": "Review proof",
+          "detail": "Unique repair. Preview passed. Fixture approval recorded.",
+          "ms": 0.003
+        },
+        {
+          "name": "Prepare proof",
+          "detail": "All mailing references are distinct.",
+          "ms": 0.001
+        },
+        {
+          "name": "Verify preview",
+          "detail": "6 labels · six fields each · independent UTF-8 export check passed.",
+          "ms": 0.002
+        },
+        {
+          "name": "Log ticket",
+          "detail": "conversation_add_message · accepted",
+          "ms": 1.909
+        }
+      ],
+      "sample": [
+        "Éva Byrne · 51",
+        "8 Rua da Figueira",
+        "Braga",
+        "Braga",
+        "4700-001",
+        "PX-4501"
+      ],
+      "rows": 6,
+      "proof": "cda7d2e0bcf0135195dccee06425c80e4bfbc44624f7c4326ff1840e04b91908",
+      "contextCharacters": 1052,
+      "lesson": null,
+      "conversation": "b75a54935fcce8f4765eb2b55c2582ab",
+      "inputDigest": "3abd1afa4379ea66d896a389a24f7b87522ea32bd906451627d3b5943f30f4c1",
+      "attempts": 6,
+      "searchHits": 1,
+      "promotedMatches": 0,
+      "similarityRejected": 5,
+      "family": "legacy Windows encoding",
+      "correct": true
+    },
+    {
+      "id": "PR-337",
+      "subject": "A second heading is in the middle",
+      "agent": "Evening",
+      "diagnosis": "Repeated header. The column names appear again between addresses.",
+      "decision": "approved",
+      "source": null,
+      "score": null,
+      "recipe": "remove_repeated_header",
+      "title": "Remove repeated column headings",
+      "why": "Unique repair. Preview passed. Fixture approval recorded.",
+      "ms": 275.363,
+      "tokens": 266,
+      "steps": 14,
+      "events": [
+        {
+          "name": "Inspect file",
+          "detail": "Repeated header. The column names appear again between addresses.",
+          "ms": 2.595
+        },
+        {
+          "name": "Search Meko",
+          "detail": "0 shared fixes and 1 handbook matches. Only promoted fixes can be reused.",
+          "ms": 151.475
+        },
+        {
+          "name": "Escalate",
+          "detail": "Run the complete handbook check. A new fix needs review.",
+          "ms": 0.004
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Read pipe-separated fields · pipe-separated standard header not found",
+          "ms": 0.042
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Locate the labelled header · no preamble precedes the standard header",
+          "ms": 0.022
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Decode a legacy Windows export · UTF-8 is valid; legacy decoding is not evidenced",
+          "ms": 0.004
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Remove repeated column headings · passed",
+          "ms": 0.14
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Keep quoted line breaks inside a street field · no embedded line break was found inside a field",
+          "ms": 0.022
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Map legacy field names and ordering · a uniquely mapped legacy heading is not present",
+          "ms": 0.017
+        },
+        {
+          "name": "Check handbook",
+          "detail": "Keep one header row and omit later exact repetitions of that row.",
+          "ms": 117.509
+        },
+        {
+          "name": "Review proof",
+          "detail": "Unique repair. Preview passed. Fixture approval recorded.",
+          "ms": 0.004
+        },
+        {
+          "name": "Prepare proof",
+          "detail": "All mailing references are distinct.",
+          "ms": 0.002
+        },
+        {
+          "name": "Verify preview",
+          "detail": "6 labels · six fields each · independent UTF-8 export check passed.",
+          "ms": 0.002
+        },
+        {
+          "name": "Log ticket",
+          "detail": "conversation_add_message · accepted",
+          "ms": 3.523
+        }
+      ],
+      "sample": [
+        "Éva Byrne · 51",
+        "8 Rua da Figueira",
+        "Braga",
+        "Braga",
+        "4700-001",
+        "PX-5501"
+      ],
+      "rows": 6,
+      "proof": "efc467774526446204c95775af8b079e2d0310fd1423574c63f5b9fd725822dc",
+      "contextCharacters": 1064,
+      "lesson": null,
+      "conversation": "ab2b1b25aefa9e45a5648008c95f5f82",
+      "inputDigest": "277efad0a003c9f0ab32fabe56bf1ab728ad51b82dfec2758171293e4d33c419",
+      "attempts": 6,
+      "searchHits": 1,
+      "promotedMatches": 0,
+      "similarityRejected": 5,
+      "family": "repeated middle header",
+      "correct": true
+    },
+    {
+      "id": "PR-338",
+      "subject": "The flat number starts a new label",
+      "agent": "Evening",
+      "diagnosis": "A quoted street address spans multiple physical lines.",
+      "decision": "approved",
+      "source": null,
+      "score": null,
+      "recipe": "preserve_quoted_newlines",
+      "title": "Keep quoted line breaks inside a street field",
+      "why": "Unique repair. Preview passed. Fixture approval recorded.",
+      "ms": 265.595,
+      "tokens": 272,
+      "steps": 14,
+      "events": [
+        {
+          "name": "Inspect file",
+          "detail": "A quoted street address spans multiple physical lines.",
+          "ms": 4.867
+        },
+        {
+          "name": "Search Meko",
+          "detail": "0 shared fixes and 1 handbook matches. Only promoted fixes can be reused.",
+          "ms": 148.038
+        },
+        {
+          "name": "Escalate",
+          "detail": "Run the complete handbook check. A new fix needs review.",
+          "ms": 0.005
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Read pipe-separated fields · pipe-separated standard header not found",
+          "ms": 0.038
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Locate the labelled header · no preamble precedes the standard header",
+          "ms": 0.022
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Decode a legacy Windows export · UTF-8 is valid; legacy decoding is not evidenced",
+          "ms": 0.005
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Remove repeated column headings · no repeated standard header found",
+          "ms": 0.038
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Keep quoted line breaks inside a street field · passed",
+          "ms": 0.111
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Map legacy field names and ordering · a uniquely mapped legacy heading is not present",
+          "ms": 0.021
+        },
+        {
+          "name": "Check handbook",
+          "detail": "Parse quoted CSV records with newline preservation and validate each logical row.",
+          "ms": 110.149
+        },
+        {
+          "name": "Review proof",
+          "detail": "Unique repair. Preview passed. Fixture approval recorded.",
+          "ms": 0.003
+        },
+        {
+          "name": "Prepare proof",
+          "detail": "All mailing references are distinct.",
+          "ms": 0.001
+        },
+        {
+          "name": "Verify preview",
+          "detail": "6 labels · six fields each · independent UTF-8 export check passed.",
+          "ms": 0.002
+        },
+        {
+          "name": "Log ticket",
+          "detail": "conversation_add_message · accepted",
+          "ms": 2.292
+        }
+      ],
+      "sample": [
+        "Éva Byrne · 51",
+        "8 Rua da Figueira\r\nApartment 5\r\nPostal doorway",
+        "Braga",
+        "Braga",
+        "4700-001",
+        "PX-6501"
+      ],
+      "rows": 6,
+      "proof": "aeaf87b5f3415bcb839fc62a0eb85dd9044893b8062ec20e36a55cb5de2a1735",
+      "contextCharacters": 1087,
+      "lesson": null,
+      "conversation": "ce71072106097404066fed67e14da7c3",
+      "inputDigest": "aeaf87b5f3415bcb839fc62a0eb85dd9044893b8062ec20e36a55cb5de2a1735",
+      "attempts": 6,
+      "searchHits": 1,
+      "promotedMatches": 0,
+      "similarityRejected": 5,
+      "family": "quoted street line breaks",
+      "correct": true
+    },
+    {
+      "id": "PR-339",
+      "subject": "The postcode is in a field called eircode",
+      "agent": "Evening",
+      "diagnosis": "The form uses older column names in a different order.",
+      "decision": "approved",
+      "source": null,
+      "score": null,
+      "recipe": "map_legacy_columns",
+      "title": "Map legacy field names and ordering",
+      "why": "Unique repair. Preview passed. Fixture approval recorded.",
+      "ms": 272.322,
+      "tokens": 267,
+      "steps": 14,
+      "events": [
+        {
+          "name": "Inspect file",
+          "detail": "The form uses older column names in a different order.",
+          "ms": 2.873
+        },
+        {
+          "name": "Search Meko",
+          "detail": "0 shared fixes and 1 handbook matches. Only promoted fixes can be reused.",
+          "ms": 122.405
+        },
+        {
+          "name": "Escalate",
+          "detail": "Run the complete handbook check. A new fix needs review.",
+          "ms": 0.004
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Read pipe-separated fields · pipe-separated standard header not found",
+          "ms": 0.031
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Locate the labelled header · a unique standard header was not found",
+          "ms": 0.054
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Decode a legacy Windows export · UTF-8 is valid; legacy decoding is not evidenced",
+          "ms": 0.004
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Remove repeated column headings · no repeated standard header found",
+          "ms": 0.029
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Keep quoted line breaks inside a street field · no embedded line break was found inside a field",
+          "ms": 0.018
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Map legacy field names and ordering · passed",
+          "ms": 0.117
+        },
+        {
+          "name": "Check handbook",
+          "detail": "Use the unique supported legacy aliases to reorder fields into the standard layout.",
+          "ms": 136.738
+        },
+        {
+          "name": "Review proof",
+          "detail": "Unique repair. Preview passed. Fixture approval recorded.",
+          "ms": 0.004
+        },
+        {
+          "name": "Prepare proof",
+          "detail": "All mailing references are distinct.",
+          "ms": 0.001
+        },
+        {
+          "name": "Verify preview",
+          "detail": "6 labels · six fields each · independent UTF-8 export check passed.",
+          "ms": 0.002
+        },
+        {
+          "name": "Log ticket",
+          "detail": "conversation_add_message · accepted",
+          "ms": 10.039
+        }
+      ],
+      "sample": [
+        "Éva Byrne · 51",
+        "8 Rua da Figueira",
+        "Braga",
+        "Braga",
+        "4700-001",
+        "PX-7501"
+      ],
+      "rows": 6,
+      "proof": "aeea04ab01e7d72fdbad181965bb4a692c2b59988f2e4085e68736747fa729e6",
+      "contextCharacters": 1067,
+      "lesson": null,
+      "conversation": "57361850cd44314258a0bdcd1b48afc6",
+      "inputDigest": "0447a7e7d9a47119cb0f0b6cde81688e84a8f22280c7d77279abdb7583542f87",
+      "attempts": 6,
+      "searchHits": 1,
+      "promotedMatches": 0,
+      "similarityRejected": 5,
+      "family": "reordered legacy aliases",
+      "correct": true
+    },
+    {
+      "id": "PR-340",
+      "subject": "This file opens as one long address",
+      "agent": "Evening",
+      "diagnosis": "Vertical bars separate the fields. A comma reader sees a single column.",
+      "decision": "approved",
+      "source": null,
+      "score": null,
+      "recipe": "delimiter_pipe",
+      "title": "Read pipe-separated fields",
+      "why": "Unique repair. Preview passed. Fixture approval recorded.",
+      "ms": 258.099,
+      "tokens": 265,
+      "steps": 14,
+      "events": [
+        {
+          "name": "Inspect file",
+          "detail": "Vertical bars separate the fields. A comma reader sees a single column.",
+          "ms": 2.105
+        },
+        {
+          "name": "Search Meko",
+          "detail": "0 shared fixes and 1 handbook matches. Only promoted fixes can be reused.",
+          "ms": 132.891
+        },
+        {
+          "name": "Escalate",
+          "detail": "Run the complete handbook check. A new fix needs review.",
+          "ms": 0.004
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Read pipe-separated fields · passed",
+          "ms": 0.137
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Locate the labelled header · a unique standard header was not found",
+          "ms": 0.037
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Decode a legacy Windows export · UTF-8 is valid; legacy decoding is not evidenced",
+          "ms": 0.004
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Remove repeated column headings · no repeated standard header found",
+          "ms": 0.018
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Keep quoted line breaks inside a street field · no embedded line break was found inside a field",
+          "ms": 0.013
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Map legacy field names and ordering · a uniquely mapped legacy heading is not present",
+          "ms": 0.012
+        },
+        {
+          "name": "Check handbook",
+          "detail": "Interpret the file as pipe-separated text, then validate all six columns.",
+          "ms": 118.066
+        },
+        {
+          "name": "Review proof",
+          "detail": "Unique repair. Preview passed. Fixture approval recorded.",
+          "ms": 0.005
+        },
+        {
+          "name": "Prepare proof",
+          "detail": "All mailing references are distinct.",
+          "ms": 0.001
+        },
+        {
+          "name": "Verify preview",
+          "detail": "6 labels · six fields each · independent UTF-8 export check passed.",
+          "ms": 0.002
+        },
+        {
+          "name": "Log ticket",
+          "detail": "conversation_add_message · accepted",
+          "ms": 4.802
+        }
+      ],
+      "sample": [
+        "Éva Byrne · 61",
+        "8 Rua da Figueira",
+        "Braga",
+        "Braga",
+        "4700-001",
+        "PX-2601"
+      ],
+      "rows": 6,
+      "proof": "9ca51f8592a5c368495bbeaee24f10c78a012ce27c152570dac76ff3f7e62b46",
+      "contextCharacters": 1057,
+      "lesson": null,
+      "conversation": "aeeb7aa175ba2302f35ef6e80732a4f2",
+      "inputDigest": "fa64077b2a927a0834d862c894343ff69ccf13207ded24631c22edbe125a7683",
+      "attempts": 6,
+      "searchHits": 1,
+      "promotedMatches": 0,
+      "similarityRejected": 5,
+      "family": "pipe-separated",
+      "correct": true
+    },
+    {
+      "id": "PR-341",
+      "subject": "Labels start after a few lines of text",
+      "agent": "Evening",
+      "diagnosis": "Export notes precede the field names. The header starts on line 5.",
+      "decision": "approved",
+      "source": null,
+      "score": null,
+      "recipe": "skip_preamble",
+      "title": "Locate the labelled header",
+      "why": "Unique repair. Preview passed. Fixture approval recorded.",
+      "ms": 262.58,
+      "tokens": 264,
+      "steps": 14,
+      "events": [
+        {
+          "name": "Inspect file",
+          "detail": "Export notes precede the field names. The header starts on line 5.",
+          "ms": 2.684
+        },
+        {
+          "name": "Search Meko",
+          "detail": "0 shared fixes and 1 handbook matches. Only promoted fixes can be reused.",
+          "ms": 148.007
+        },
+        {
+          "name": "Escalate",
+          "detail": "Run the complete handbook check. A new fix needs review.",
+          "ms": 0.004
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Read pipe-separated fields · pipe-separated standard header not found",
+          "ms": 0.033
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Locate the labelled header · passed",
+          "ms": 0.126
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Decode a legacy Windows export · UTF-8 is valid; legacy decoding is not evidenced",
+          "ms": 0.011
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Remove repeated column headings · no repeated standard header found",
+          "ms": 0.037
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Keep quoted line breaks inside a street field · no embedded line break was found inside a field",
+          "ms": 0.021
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Map legacy field names and ordering · a uniquely mapped legacy heading is not present",
+          "ms": 0.015
+        },
+        {
+          "name": "Check handbook",
+          "detail": "Skip preceding notes and begin at the unique row naming the standard columns.",
+          "ms": 109.604
+        },
+        {
+          "name": "Review proof",
+          "detail": "Unique repair. Preview passed. Fixture approval recorded.",
+          "ms": 0.003
+        },
+        {
+          "name": "Prepare proof",
+          "detail": "All mailing references are distinct.",
+          "ms": 0.001
+        },
+        {
+          "name": "Verify preview",
+          "detail": "6 labels · six fields each · independent UTF-8 export check passed.",
+          "ms": 0.002
+        },
+        {
+          "name": "Log ticket",
+          "detail": "conversation_add_message · accepted",
+          "ms": 2.03
+        }
+      ],
+      "sample": [
+        "Éva Byrne · 61",
+        "8 Rua da Figueira",
+        "Braga",
+        "Braga",
+        "4700-001",
+        "PX-3601"
+      ],
+      "rows": 6,
+      "proof": "61139f1d376641bb49ce7e92db703d14c360b1e77ec6e884aa0660746cb6254e",
+      "contextCharacters": 1054,
+      "lesson": null,
+      "conversation": "38f7620e624c843b8979b85dbbe163ed",
+      "inputDigest": "42ba77b36bcff619d7649245dd0f52639961b6518e88ad772945c7e6cc9410ad",
+      "attempts": 6,
+      "searchHits": 1,
+      "promotedMatches": 0,
+      "similarityRejected": 5,
+      "family": "preamble before header",
+      "correct": true
+    },
+    {
+      "id": "PR-342",
+      "subject": "Why is UTF-8 decoding failing?",
+      "agent": "Evening",
+      "diagnosis": "Invalid UTF-8. Letters are readable with Windows-1252 encoding.",
+      "decision": "approved",
+      "source": null,
+      "score": null,
+      "recipe": "decode_cp1252",
+      "title": "Decode a legacy Windows export",
+      "why": "Unique repair. Preview passed. Fixture approval recorded.",
+      "ms": 279.081,
+      "tokens": 263,
+      "steps": 14,
+      "events": [
+        {
+          "name": "Inspect file",
+          "detail": "Invalid UTF-8. Letters are readable with Windows-1252 encoding.",
+          "ms": 2.027
+        },
+        {
+          "name": "Search Meko",
+          "detail": "0 shared fixes and 1 handbook matches. Only promoted fixes can be reused.",
+          "ms": 137.757
+        },
+        {
+          "name": "Escalate",
+          "detail": "Run the complete handbook check. A new fix needs review.",
+          "ms": 0.004
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Read pipe-separated fields · 'utf-8' codec can't decode byte 0xc9 in position 46: invalid continuation byte",
+          "ms": 0.017
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Locate the labelled header · 'utf-8' codec can't decode byte 0xc9 in position 46: invalid continuation byte",
+          "ms": 0.005
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Decode a legacy Windows export · passed",
+          "ms": 0.117
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Remove repeated column headings · 'utf-8' codec can't decode byte 0xc9 in position 46: invalid continuation byte",
+          "ms": 0.011
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Keep quoted line breaks inside a street field · 'utf-8' codec can't decode byte 0xc9 in position 46: invalid continuation byte",
+          "ms": 0.004
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Map legacy field names and ordering · 'utf-8' codec can't decode byte 0xc9 in position 46: invalid continuation byte",
+          "ms": 0.004
+        },
+        {
+          "name": "Check handbook",
+          "detail": "Decode Windows-1252 bytes, then parse the standard comma-separated fields.",
+          "ms": 122.989
+        },
+        {
+          "name": "Review proof",
+          "detail": "Unique repair. Preview passed. Fixture approval recorded.",
+          "ms": 0.004
+        },
+        {
+          "name": "Prepare proof",
+          "detail": "All mailing references are distinct.",
+          "ms": 0.001
+        },
+        {
+          "name": "Verify preview",
+          "detail": "6 labels · six fields each · independent UTF-8 export check passed.",
+          "ms": 0.002
+        },
+        {
+          "name": "Log ticket",
+          "detail": "conversation_add_message · accepted",
+          "ms": 16.138
+        }
+      ],
+      "sample": [
+        "Éva Byrne · 61",
+        "8 Rua da Figueira",
+        "Braga",
+        "Braga",
+        "4700-001",
+        "PX-4601"
+      ],
+      "rows": 6,
+      "proof": "72ccc3aea38b3a1593171c0045ce5e68aacebe698548a69c6a4fe63a5f09eb56",
+      "contextCharacters": 1052,
+      "lesson": null,
+      "conversation": "def01ec8859e228dd1e18a4871f3a1cc",
+      "inputDigest": "a407f7b952179b803f4c6b8ae6c6cafc37447a1545a102fa3bd209154d340eca",
+      "attempts": 6,
+      "searchHits": 1,
+      "promotedMatches": 0,
+      "similarityRejected": 5,
+      "family": "legacy Windows encoding",
+      "correct": true
+    },
+    {
+      "id": "PR-343",
+      "subject": "Why are field names coming out on paper?",
+      "agent": "Evening",
+      "diagnosis": "Repeated header. The column names appear again between addresses.",
+      "decision": "approved",
+      "source": null,
+      "score": null,
+      "recipe": "remove_repeated_header",
+      "title": "Remove repeated column headings",
+      "why": "Unique repair. Preview passed. Fixture approval recorded.",
+      "ms": 238.996,
+      "tokens": 266,
+      "steps": 14,
+      "events": [
+        {
+          "name": "Inspect file",
+          "detail": "Repeated header. The column names appear again between addresses.",
+          "ms": 2.699
+        },
+        {
+          "name": "Search Meko",
+          "detail": "0 shared fixes and 1 handbook matches. Only promoted fixes can be reused.",
+          "ms": 125.95
+        },
+        {
+          "name": "Escalate",
+          "detail": "Run the complete handbook check. A new fix needs review.",
+          "ms": 0.005
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Read pipe-separated fields · pipe-separated standard header not found",
+          "ms": 0.038
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Locate the labelled header · no preamble precedes the standard header",
+          "ms": 0.033
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Decode a legacy Windows export · UTF-8 is valid; legacy decoding is not evidenced",
+          "ms": 0.004
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Remove repeated column headings · passed",
+          "ms": 0.135
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Keep quoted line breaks inside a street field · no embedded line break was found inside a field",
+          "ms": 0.032
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Map legacy field names and ordering · a uniquely mapped legacy heading is not present",
+          "ms": 0.019
+        },
+        {
+          "name": "Check handbook",
+          "detail": "Keep one header row and omit later exact repetitions of that row.",
+          "ms": 101.673
+        },
+        {
+          "name": "Review proof",
+          "detail": "Unique repair. Preview passed. Fixture approval recorded.",
+          "ms": 0.003
+        },
+        {
+          "name": "Prepare proof",
+          "detail": "All mailing references are distinct.",
+          "ms": 0.001
+        },
+        {
+          "name": "Verify preview",
+          "detail": "6 labels · six fields each · independent UTF-8 export check passed.",
+          "ms": 0.002
+        },
+        {
+          "name": "Log ticket",
+          "detail": "conversation_add_message · accepted",
+          "ms": 8.399
+        }
+      ],
+      "sample": [
+        "Éva Byrne · 61",
+        "8 Rua da Figueira",
+        "Braga",
+        "Braga",
+        "4700-001",
+        "PX-5601"
+      ],
+      "rows": 6,
+      "proof": "4c62d4c0985171755296691b7ea23ae1f3b14f061cd8b70b655bbda14b51430c",
+      "contextCharacters": 1064,
+      "lesson": null,
+      "conversation": "2d787ccc7980a792575d4f01d118ec4f",
+      "inputDigest": "8cfa5e746872f4c5a77f339d60c69c7d8c4232906b5e585fc9fbc172dee78269",
+      "attempts": 6,
+      "searchHits": 1,
+      "promotedMatches": 0,
+      "similarityRejected": 5,
+      "family": "repeated middle header",
+      "correct": true
+    },
+    {
+      "id": "PR-344",
+      "subject": "One street takes up three lines",
+      "agent": "Evening",
+      "diagnosis": "A quoted street address spans multiple physical lines.",
+      "decision": "approved",
+      "source": null,
+      "score": null,
+      "recipe": "preserve_quoted_newlines",
+      "title": "Keep quoted line breaks inside a street field",
+      "why": "Unique repair. Preview passed. Fixture approval recorded.",
+      "ms": 247.468,
+      "tokens": 272,
+      "steps": 14,
+      "events": [
+        {
+          "name": "Inspect file",
+          "detail": "A quoted street address spans multiple physical lines.",
+          "ms": 2.117
+        },
+        {
+          "name": "Search Meko",
+          "detail": "0 shared fixes and 1 handbook matches. Only promoted fixes can be reused.",
+          "ms": 103.514
+        },
+        {
+          "name": "Escalate",
+          "detail": "Run the complete handbook check. A new fix needs review.",
+          "ms": 0.004
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Read pipe-separated fields · pipe-separated standard header not found",
+          "ms": 0.032
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Locate the labelled header · no preamble precedes the standard header",
+          "ms": 0.02
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Decode a legacy Windows export · UTF-8 is valid; legacy decoding is not evidenced",
+          "ms": 0.004
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Remove repeated column headings · no repeated standard header found",
+          "ms": 0.033
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Keep quoted line breaks inside a street field · passed",
+          "ms": 0.107
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Map legacy field names and ordering · a uniquely mapped legacy heading is not present",
+          "ms": 0.022
+        },
+        {
+          "name": "Check handbook",
+          "detail": "Parse quoted CSV records with newline preservation and validate each logical row.",
+          "ms": 135.407
+        },
+        {
+          "name": "Review proof",
+          "detail": "Unique repair. Preview passed. Fixture approval recorded.",
+          "ms": 0.004
+        },
+        {
+          "name": "Prepare proof",
+          "detail": "All mailing references are distinct.",
+          "ms": 0.001
+        },
+        {
+          "name": "Verify preview",
+          "detail": "6 labels · six fields each · independent UTF-8 export check passed.",
+          "ms": 0.002
+        },
+        {
+          "name": "Log ticket",
+          "detail": "conversation_add_message · accepted",
+          "ms": 6.199
+        }
+      ],
+      "sample": [
+        "Éva Byrne · 61",
+        "8 Rua da Figueira\r\nApartment 6\r\nPostal doorway",
+        "Braga",
+        "Braga",
+        "4700-001",
+        "PX-6601"
+      ],
+      "rows": 6,
+      "proof": "d40d6fb73b944e7041d7c1c30234d330b29f82d879dae0be80a818e9cd44418a",
+      "contextCharacters": 1087,
+      "lesson": null,
+      "conversation": "9d7242e18080883e5a4688c688bdc578",
+      "inputDigest": "d40d6fb73b944e7041d7c1c30234d330b29f82d879dae0be80a818e9cd44418a",
+      "attempts": 6,
+      "searchHits": 1,
+      "promotedMatches": 0,
+      "similarityRejected": 5,
+      "family": "quoted street line breaks",
+      "correct": true
+    },
+    {
+      "id": "PR-345",
+      "subject": "Can you map a previous label template?",
+      "agent": "Evening",
+      "diagnosis": "The form uses older column names in a different order.",
+      "decision": "approved",
+      "source": null,
+      "score": null,
+      "recipe": "map_legacy_columns",
+      "title": "Map legacy field names and ordering",
+      "why": "Unique repair. Preview passed. Fixture approval recorded.",
+      "ms": 255.433,
+      "tokens": 267,
+      "steps": 14,
+      "events": [
+        {
+          "name": "Inspect file",
+          "detail": "The form uses older column names in a different order.",
+          "ms": 3.566
+        },
+        {
+          "name": "Search Meko",
+          "detail": "0 shared fixes and 1 handbook matches. Only promoted fixes can be reused.",
+          "ms": 128.853
+        },
+        {
+          "name": "Escalate",
+          "detail": "Run the complete handbook check. A new fix needs review.",
+          "ms": 0.004
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Read pipe-separated fields · pipe-separated standard header not found",
+          "ms": 0.033
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Locate the labelled header · a unique standard header was not found",
+          "ms": 0.067
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Decode a legacy Windows export · UTF-8 is valid; legacy decoding is not evidenced",
+          "ms": 0.005
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Remove repeated column headings · no repeated standard header found",
+          "ms": 0.029
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Keep quoted line breaks inside a street field · no embedded line break was found inside a field",
+          "ms": 0.018
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Map legacy field names and ordering · passed",
+          "ms": 0.097
+        },
+        {
+          "name": "Check handbook",
+          "detail": "Use the unique supported legacy aliases to reorder fields into the standard layout.",
+          "ms": 114.331
+        },
+        {
+          "name": "Review proof",
+          "detail": "Unique repair. Preview passed. Fixture approval recorded.",
+          "ms": 0.004
+        },
+        {
+          "name": "Prepare proof",
+          "detail": "All mailing references are distinct.",
+          "ms": 0.001
+        },
+        {
+          "name": "Verify preview",
+          "detail": "6 labels · six fields each · independent UTF-8 export check passed.",
+          "ms": 0.002
+        },
+        {
+          "name": "Log ticket",
+          "detail": "conversation_add_message · accepted",
+          "ms": 8.423
+        }
+      ],
+      "sample": [
+        "Éva Byrne · 61",
+        "8 Rua da Figueira",
+        "Braga",
+        "Braga",
+        "4700-001",
+        "PX-7601"
+      ],
+      "rows": 6,
+      "proof": "b6b2f8c88981b2db3b532c6892cc00716f45de0437e37cd20eddcbcd8732f11e",
+      "contextCharacters": 1067,
+      "lesson": null,
+      "conversation": "8fb808f7d7af2e54fcca8b7ed4981ac6",
+      "inputDigest": "244a69c506f3d826458702aff715378e3987822ff072d1c04d051b91b9090c40",
+      "attempts": 6,
+      "searchHits": 1,
+      "promotedMatches": 0,
+      "similarityRejected": 5,
+      "family": "reordered legacy aliases",
+      "correct": true
+    },
+    {
+      "id": "PR-346",
+      "subject": "The export mixes commas and bars. Which fields belong together?",
+      "agent": "Evening",
+      "diagnosis": "Vertical bars separate the fields. A comma reader sees a single column. Missing or conflicting column names.",
+      "decision": "held",
+      "source": null,
+      "score": null,
+      "recipe": null,
+      "title": "Request a clean file",
+      "why": "No unique, verified repair. Request a fresh export.",
+      "ms": 148.585,
+      "tokens": 192,
+      "steps": 11,
+      "events": [
+        {
+          "name": "Inspect file",
+          "detail": "Vertical bars separate the fields. A comma reader sees a single column. Missing or conflicting column names.",
+          "ms": 4.152
+        },
+        {
+          "name": "Search Meko",
+          "detail": "0 shared fixes and 1 handbook matches. Only promoted fixes can be reused.",
+          "ms": 142.494
+        },
+        {
+          "name": "Escalate",
+          "detail": "Run the complete handbook check. A new fix needs review.",
+          "ms": 0.004
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Read pipe-separated fields · pipe-separated standard header not found",
+          "ms": 0.03
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Locate the labelled header · a unique standard header was not found",
+          "ms": 0.02
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Decode a legacy Windows export · UTF-8 is valid; legacy decoding is not evidenced",
+          "ms": 0.004
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Remove repeated column headings · no repeated standard header found",
+          "ms": 0.01
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Keep quoted line breaks inside a street field · no embedded line break was found inside a field",
+          "ms": 0.043
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Map legacy field names and ordering · a uniquely mapped legacy heading is not present",
+          "ms": 0.016
+        },
+        {
+          "name": "Route to review",
+          "detail": "No unique, verified repair. Request a fresh export.",
+          "ms": 0.003
+        },
+        {
+          "name": "Log ticket",
+          "detail": "conversation_add_message · accepted",
+          "ms": 1.808
+        }
+      ],
+      "sample": [],
+      "rows": 0,
+      "proof": null,
+      "contextCharacters": 766,
+      "lesson": null,
+      "conversation": "de50745b9eede4403afd16cf44d2b281",
+      "inputDigest": "509f92946afc84a4961bd832f22acb98cff53fb7a27f992ee19ceff347cb1199",
+      "attempts": 6,
+      "searchHits": 1,
+      "promotedMatches": 0,
+      "similarityRejected": 6,
+      "family": "Ambiguous delimiters",
+      "correct": true
+    },
+    {
+      "id": "PR-347",
+      "subject": "Two exports have slightly different headings. Can you combine them?",
+      "agent": "Evening",
+      "diagnosis": "Comma-separated text with a standard heading.",
+      "decision": "held",
+      "source": null,
+      "score": null,
+      "recipe": null,
+      "title": "Request a clean file",
+      "why": "No unique, verified repair. Request a fresh export.",
+      "ms": 142.153,
+      "tokens": 176,
+      "steps": 11,
+      "events": [
+        {
+          "name": "Inspect file",
+          "detail": "Comma-separated text with a standard heading.",
+          "ms": 2.524
+        },
+        {
+          "name": "Search Meko",
+          "detail": "0 shared fixes and 1 handbook matches. Only promoted fixes can be reused.",
+          "ms": 129.095
+        },
+        {
+          "name": "Escalate",
+          "detail": "Run the complete handbook check. A new fix needs review.",
+          "ms": 0.004
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Read pipe-separated fields · pipe-separated standard header not found",
+          "ms": 0.026
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Locate the labelled header · no preamble precedes the standard header",
+          "ms": 0.013
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Decode a legacy Windows export · UTF-8 is valid; legacy decoding is not evidenced",
+          "ms": 0.003
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Remove repeated column headings · no repeated standard header found",
+          "ms": 0.02
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Keep quoted line breaks inside a street field · no embedded line break was found inside a field",
+          "ms": 0.011
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Map legacy field names and ordering · a uniquely mapped legacy heading is not present",
+          "ms": 0.01
+        },
+        {
+          "name": "Route to review",
+          "detail": "No unique, verified repair. Request a fresh export.",
+          "ms": 0.003
+        },
+        {
+          "name": "Log ticket",
+          "detail": "conversation_add_message · accepted",
+          "ms": 10.442
+        }
+      ],
+      "sample": [],
+      "rows": 0,
+      "proof": null,
+      "contextCharacters": 703,
+      "lesson": null,
+      "conversation": "c4bb6426a7f71b62e5eb54cae36cbb2c",
+      "inputDigest": "7aa270d8cfaebf7657feb15691962709f6cb2a2cc62be8cb6baf3d66ccc6aa28",
+      "attempts": 6,
+      "searchHits": 1,
+      "promotedMatches": 0,
+      "similarityRejected": 6,
+      "family": "Conflicting repeated headings",
+      "correct": true
+    },
+    {
+      "id": "PR-348",
+      "subject": "The last two fields disappeared from this address",
+      "agent": "Evening",
+      "diagnosis": "Uneven field counts suggest a broken record.",
+      "decision": "held",
+      "source": null,
+      "score": null,
+      "recipe": null,
+      "title": "Request a clean file",
+      "why": "No unique, verified repair. Request a fresh export.",
+      "ms": 155.513,
+      "tokens": 176,
+      "steps": 11,
+      "events": [
+        {
+          "name": "Inspect file",
+          "detail": "Uneven field counts suggest a broken record.",
+          "ms": 1.6
+        },
+        {
+          "name": "Search Meko",
+          "detail": "0 shared fixes and 1 handbook matches. Only promoted fixes can be reused.",
+          "ms": 152.018
+        },
+        {
+          "name": "Escalate",
+          "detail": "Run the complete handbook check. A new fix needs review.",
+          "ms": 0.004
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Read pipe-separated fields · pipe-separated standard header not found",
+          "ms": 0.023
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Locate the labelled header · no preamble precedes the standard header",
+          "ms": 0.012
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Decode a legacy Windows export · UTF-8 is valid; legacy decoding is not evidenced",
+          "ms": 0.003
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Remove repeated column headings · no repeated standard header found",
+          "ms": 0.013
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Keep quoted line breaks inside a street field · no embedded line break was found inside a field",
+          "ms": 0.01
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Map legacy field names and ordering · a uniquely mapped legacy heading is not present",
+          "ms": 0.009
+        },
+        {
+          "name": "Route to review",
+          "detail": "No unique, verified repair. Request a fresh export.",
+          "ms": 0.002
+        },
+        {
+          "name": "Log ticket",
+          "detail": "conversation_add_message · accepted",
+          "ms": 1.817
+        }
+      ],
+      "sample": [],
+      "rows": 0,
+      "proof": null,
+      "contextCharacters": 702,
+      "lesson": null,
+      "conversation": "30d18ae186c6f9213f50dd4ab37b182c",
+      "inputDigest": "517c8fc252c52d590647a6c2da23c10a316946613b72f9a97527596f33a0dc1f",
+      "attempts": 6,
+      "searchHits": 1,
+      "promotedMatches": 0,
+      "similarityRejected": 6,
+      "family": "Truncated record",
+      "correct": true
+    },
+    {
+      "id": "PR-349",
+      "subject": "Can you recover the unreadable address from this file?",
+      "agent": "Evening",
+      "diagnosis": "Bytes: 48. Text decoding failed under UTF-8 and Windows-1252.",
+      "decision": "held",
+      "source": null,
+      "score": null,
+      "recipe": null,
+      "title": "Request a clean file",
+      "why": "No unique, verified repair. Request a fresh export.",
+      "ms": 140.021,
+      "tokens": 180,
+      "steps": 11,
+      "events": [
+        {
+          "name": "Inspect file",
+          "detail": "Bytes: 48. Text decoding failed under UTF-8 and Windows-1252.",
+          "ms": 3.993
+        },
+        {
+          "name": "Search Meko",
+          "detail": "0 shared fixes and 1 handbook matches. Only promoted fixes can be reused.",
+          "ms": 134.328
+        },
+        {
+          "name": "Escalate",
+          "detail": "Run the complete handbook check. A new fix needs review.",
+          "ms": 0.004
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Read pipe-separated fields · 'utf-8' codec can't decode byte 0xff in position 45: invalid start byte",
+          "ms": 0.018
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Locate the labelled header · 'utf-8' codec can't decode byte 0xff in position 45: invalid start byte",
+          "ms": 0.005
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Decode a legacy Windows export · 'charmap' codec can't decode byte 0x81 in position 47: character maps to <undefined>",
+          "ms": 0.019
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Remove repeated column headings · 'utf-8' codec can't decode byte 0xff in position 45: invalid start byte",
+          "ms": 0.005
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Keep quoted line breaks inside a street field · 'utf-8' codec can't decode byte 0xff in position 45: invalid start byte",
+          "ms": 0.004
+        },
+        {
+          "name": "Check proposal",
+          "detail": "Map legacy field names and ordering · 'utf-8' codec can't decode byte 0xff in position 45: invalid start byte",
+          "ms": 0.004
+        },
+        {
+          "name": "Route to review",
+          "detail": "No unique, verified repair. Request a fresh export.",
+          "ms": 0.003
+        },
+        {
+          "name": "Log ticket",
+          "detail": "conversation_add_message · accepted",
+          "ms": 1.636
+        }
+      ],
+      "sample": [],
+      "rows": 0,
+      "proof": null,
+      "contextCharacters": 719,
+      "lesson": null,
+      "conversation": "acdf875009a77898f20a49124a265903",
+      "inputDigest": "36ebdba9e2c9c92d77947f4fe4ab7c22cd382123b1b15a7401f6eb870eae08d9",
+      "attempts": 6,
+      "searchHits": 1,
+      "promotedMatches": 0,
+      "similarityRejected": 6,
+      "family": "Unsupported bytes",
+      "correct": true
+    }
+  ],
+  "approval": "fixture",
+  "documents": {
+    "delimiter_pipe": 1,
+    "skip_preamble": 1,
+    "decode_cp1252": 1,
+    "remove_repeated_header": 1,
+    "preserve_quoted_newlines": 1,
+    "map_legacy_columns": 1
+  },
+  "sharing": false,
+  "mekoMetrics": {
+    "context_size": {
+      "tokens": 7287,
+      "knowledge": {
+        "count": 6,
+        "tokens": 6000
+      },
+      "memories": {
+        "count": 0,
+        "tokens": 0
+      },
+      "conversations": {
+        "count": 40,
+        "tokens": 1287
+      }
+    },
+    "context_efficiency": {
+      "saved_pct": 75,
+      "tokens_saved": 341000,
+      "tokens_sent": 115000
+    },
+    "context_relevance": {
+      "high": 18,
+      "low": 93,
+      "mid": 85,
+      "relevant_pct": 53
+    },
+    "searches": 76
+  },
+  "tools": [
+    {
+      "tool": "conversation_create",
+      "ms": 2.947
+    },
+    {
+      "tool": "datapack_create",
+      "ms": 1.401
+    },
+    {
+      "tool": "conversation_create",
+      "ms": 1.635
+    },
+    {
+      "tool": "context_search",
+      "ms": 15.852
+    },
+    {
+      "tool": "knowledgebase_upload_file",
+      "ms": 6.028
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.631
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 2.707
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 4.05
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 2.404
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 2.673
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.873
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.737
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 2.388
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.73
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 2.833
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.93
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.895
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 2.064
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 2.179
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.861
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 3.322
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 2.213
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.508
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.599
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 2.806
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 4.117
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 3.251
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.714
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 2.464
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 2.124
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.566
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 2.15
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 2.57
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 4.039
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 2.167
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 2.914
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 2.185
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 2.533
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.804
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 2.149
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 3.472
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.546
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 2.037
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 2.563
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.787
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 9.6
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.832
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 2.447
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.861
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.929
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.704
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.77
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 2.693
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.525
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 2.719
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 2.131
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.607
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 2.279
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.864
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.961
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.718
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 3.635
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.532
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.524
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.753
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 2.35
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.515
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.785
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 3.213
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 2.118
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 2.343
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 2.185
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.717
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 2.119
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 3.615
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.72
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.74
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 2.119
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.78
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.823
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 2.875
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 3.243
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 2.17
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.582
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.77
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 3.492
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.689
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.568
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 3.667
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.886
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.66
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 2.702
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.764
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.865
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 2.778
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 2.55
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 2.338
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.684
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 2.065
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 2.727
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.716
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 2.256
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 3.446
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.661
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.974
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 3.336
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 2.034
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 2.463
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.555
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 3.189
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 2.009
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.851
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.677
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 2.133
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.662
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.603
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 3.244
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.561
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.787
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.826
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 2.276
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.517
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 7.988
+    },
+    {
+      "tool": "knowledgebase_upload_file",
+      "ms": 2.982
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 2.442
+    },
+    {
+      "tool": "knowledgebase_upload_file",
+      "ms": 2.123
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 2.945
+    },
+    {
+      "tool": "knowledgebase_upload_file",
+      "ms": 2.169
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 2.66
+    },
+    {
+      "tool": "knowledgebase_upload_file",
+      "ms": 2.309
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 3.459
+    },
+    {
+      "tool": "knowledgebase_upload_file",
+      "ms": 2.231
+    },
+    {
+      "tool": "knowledgebase_document_status",
+      "ms": 1.599
+    },
+    {
+      "tool": "conversation_create",
+      "ms": 2.2
+    },
+    {
+      "tool": "context_search",
+      "ms": 155.148
+    },
+    {
+      "tool": "context_search",
+      "ms": 125.821
+    },
+    {
+      "tool": "conversation_add_message",
+      "ms": 3.343
+    },
+    {
+      "tool": "conversation_create",
+      "ms": 16.861
+    },
+    {
+      "tool": "context_search",
+      "ms": 178.684
+    },
+    {
+      "tool": "context_search",
+      "ms": 140.937
+    },
+    {
+      "tool": "conversation_add_message",
+      "ms": 10.425
+    },
+    {
+      "tool": "conversation_create",
+      "ms": 2.196
+    },
+    {
+      "tool": "context_search",
+      "ms": 185.912
+    },
+    {
+      "tool": "context_search",
+      "ms": 132.657
+    },
+    {
+      "tool": "conversation_add_message",
+      "ms": 5.827
+    },
+    {
+      "tool": "conversation_create",
+      "ms": 2.639
+    },
+    {
+      "tool": "context_search",
+      "ms": 129.814
+    },
+    {
+      "tool": "context_search",
+      "ms": 109.844
+    },
+    {
+      "tool": "conversation_add_message",
+      "ms": 1.725
+    },
+    {
+      "tool": "conversation_create",
+      "ms": 7.139
+    },
+    {
+      "tool": "context_search",
+      "ms": 133.831
+    },
+    {
+      "tool": "context_search",
+      "ms": 128.489
+    },
+    {
+      "tool": "conversation_add_message",
+      "ms": 1.583
+    },
+    {
+      "tool": "conversation_create",
+      "ms": 3.125
+    },
+    {
+      "tool": "context_search",
+      "ms": 149.487
+    },
+    {
+      "tool": "context_search",
+      "ms": 104.522
+    },
+    {
+      "tool": "conversation_add_message",
+      "ms": 5.316
+    },
+    {
+      "tool": "conversation_create",
+      "ms": 1.754
+    },
+    {
+      "tool": "context_search",
+      "ms": 124.957
+    },
+    {
+      "tool": "context_search",
+      "ms": 75.171
+    },
+    {
+      "tool": "conversation_add_message",
+      "ms": 2.187
+    },
+    {
+      "tool": "conversation_create",
+      "ms": 1.916
+    },
+    {
+      "tool": "context_search",
+      "ms": 151.73
+    },
+    {
+      "tool": "context_search",
+      "ms": 122.336
+    },
+    {
+      "tool": "conversation_add_message",
+      "ms": 3.529
+    },
+    {
+      "tool": "conversation_create",
+      "ms": 1.862
+    },
+    {
+      "tool": "context_search",
+      "ms": 144.667
+    },
+    {
+      "tool": "context_search",
+      "ms": 201.881
+    },
+    {
+      "tool": "conversation_add_message",
+      "ms": 7.383
+    },
+    {
+      "tool": "conversation_create",
+      "ms": 2.22
+    },
+    {
+      "tool": "context_search",
+      "ms": 123.446
+    },
+    {
+      "tool": "context_search",
+      "ms": 104.3
+    },
+    {
+      "tool": "conversation_add_message",
+      "ms": 5.892
+    },
+    {
+      "tool": "conversation_create",
+      "ms": 2.115
+    },
+    {
+      "tool": "context_search",
+      "ms": 148.37
+    },
+    {
+      "tool": "context_search",
+      "ms": 140.721
+    },
+    {
+      "tool": "conversation_add_message",
+      "ms": 1.738
+    },
+    {
+      "tool": "conversation_create",
+      "ms": 2.77
+    },
+    {
+      "tool": "context_search",
+      "ms": 125.684
+    },
+    {
+      "tool": "context_search",
+      "ms": 102.767
+    },
+    {
+      "tool": "conversation_add_message",
+      "ms": 6.985
+    },
+    {
+      "tool": "conversation_create",
+      "ms": 3.565
+    },
+    {
+      "tool": "context_search",
+      "ms": 195.622
+    },
+    {
+      "tool": "context_search",
+      "ms": 124.38
+    },
+    {
+      "tool": "conversation_add_message",
+      "ms": 5.955
+    },
+    {
+      "tool": "conversation_create",
+      "ms": 2.125
+    },
+    {
+      "tool": "context_search",
+      "ms": 123.56
+    },
+    {
+      "tool": "context_search",
+      "ms": 95.862
+    },
+    {
+      "tool": "conversation_add_message",
+      "ms": 1.712
+    },
+    {
+      "tool": "conversation_create",
+      "ms": 1.819
+    },
+    {
+      "tool": "context_search",
+      "ms": 141.558
+    },
+    {
+      "tool": "context_search",
+      "ms": 109.12
+    },
+    {
+      "tool": "conversation_add_message",
+      "ms": 1.865
+    },
+    {
+      "tool": "conversation_create",
+      "ms": 6.445
+    },
+    {
+      "tool": "context_search",
+      "ms": 114.88
+    },
+    {
+      "tool": "context_search",
+      "ms": 118.324
+    },
+    {
+      "tool": "conversation_add_message",
+      "ms": 1.913
+    },
+    {
+      "tool": "conversation_create",
+      "ms": 1.918
+    },
+    {
+      "tool": "context_search",
+      "ms": 123.111
+    },
+    {
+      "tool": "context_search",
+      "ms": 162.567
+    },
+    {
+      "tool": "conversation_add_message",
+      "ms": 1.639
+    },
+    {
+      "tool": "conversation_create",
+      "ms": 2.672
+    },
+    {
+      "tool": "context_search",
+      "ms": 132.817
+    },
+    {
+      "tool": "context_search",
+      "ms": 129.101
+    },
+    {
+      "tool": "conversation_add_message",
+      "ms": 2.269
+    },
+    {
+      "tool": "conversation_create",
+      "ms": 2.566
+    },
+    {
+      "tool": "context_search",
+      "ms": 131.605
+    },
+    {
+      "tool": "context_search",
+      "ms": 119.294
+    },
+    {
+      "tool": "conversation_add_message",
+      "ms": 1.782
+    },
+    {
+      "tool": "conversation_create",
+      "ms": 1.909
+    },
+    {
+      "tool": "context_search",
+      "ms": 133.907
+    },
+    {
+      "tool": "context_search",
+      "ms": 106.28
+    },
+    {
+      "tool": "conversation_add_message",
+      "ms": 3.06
+    },
+    {
+      "tool": "conversation_create",
+      "ms": 2.99
+    },
+    {
+      "tool": "context_search",
+      "ms": 116.168
+    },
+    {
+      "tool": "context_search",
+      "ms": 123.646
+    },
+    {
+      "tool": "conversation_add_message",
+      "ms": 2.532
+    },
+    {
+      "tool": "conversation_create",
+      "ms": 6.023
+    },
+    {
+      "tool": "context_search",
+      "ms": 148.318
+    },
+    {
+      "tool": "context_search",
+      "ms": 116.86
+    },
+    {
+      "tool": "conversation_add_message",
+      "ms": 2.666
+    },
+    {
+      "tool": "conversation_create",
+      "ms": 1.732
+    },
+    {
+      "tool": "context_search",
+      "ms": 129.985
+    },
+    {
+      "tool": "context_search",
+      "ms": 135.969
+    },
+    {
+      "tool": "conversation_add_message",
+      "ms": 7.011
+    },
+    {
+      "tool": "conversation_create",
+      "ms": 3.175
+    },
+    {
+      "tool": "context_search",
+      "ms": 111.757
+    },
+    {
+      "tool": "context_search",
+      "ms": 110.641
+    },
+    {
+      "tool": "conversation_add_message",
+      "ms": 2.144
+    },
+    {
+      "tool": "conversation_create",
+      "ms": 11.164
+    },
+    {
+      "tool": "context_search",
+      "ms": 137.277
+    },
+    {
+      "tool": "context_search",
+      "ms": 127.426
+    },
+    {
+      "tool": "conversation_add_message",
+      "ms": 1.644
+    },
+    {
+      "tool": "conversation_create",
+      "ms": 2.111
+    },
+    {
+      "tool": "context_search",
+      "ms": 141.265
+    },
+    {
+      "tool": "context_search",
+      "ms": 98.566
+    },
+    {
+      "tool": "conversation_add_message",
+      "ms": 1.895
+    },
+    {
+      "tool": "conversation_create",
+      "ms": 1.676
+    },
+    {
+      "tool": "context_search",
+      "ms": 132.06
+    },
+    {
+      "tool": "context_search",
+      "ms": 136.744
+    },
+    {
+      "tool": "conversation_add_message",
+      "ms": 1.873
+    },
+    {
+      "tool": "conversation_create",
+      "ms": 2.408
+    },
+    {
+      "tool": "context_search",
+      "ms": 151.402
+    },
+    {
+      "tool": "context_search",
+      "ms": 117.471
+    },
+    {
+      "tool": "conversation_add_message",
+      "ms": 3.479
+    },
+    {
+      "tool": "conversation_create",
+      "ms": 4.613
+    },
+    {
+      "tool": "context_search",
+      "ms": 147.955
+    },
+    {
+      "tool": "context_search",
+      "ms": 110.114
+    },
+    {
+      "tool": "conversation_add_message",
+      "ms": 2.257
+    },
+    {
+      "tool": "conversation_create",
+      "ms": 2.665
+    },
+    {
+      "tool": "context_search",
+      "ms": 122.357
+    },
+    {
+      "tool": "context_search",
+      "ms": 136.697
+    },
+    {
+      "tool": "conversation_add_message",
+      "ms": 10.002
+    },
+    {
+      "tool": "conversation_create",
+      "ms": 1.943
+    },
+    {
+      "tool": "context_search",
+      "ms": 132.845
+    },
+    {
+      "tool": "context_search",
+      "ms": 118.022
+    },
+    {
+      "tool": "conversation_add_message",
+      "ms": 4.765
+    },
+    {
+      "tool": "conversation_create",
+      "ms": 2.472
+    },
+    {
+      "tool": "context_search",
+      "ms": 147.95
+    },
+    {
+      "tool": "context_search",
+      "ms": 109.567
+    },
+    {
+      "tool": "conversation_add_message",
+      "ms": 1.992
+    },
+    {
+      "tool": "conversation_create",
+      "ms": 1.852
+    },
+    {
+      "tool": "context_search",
+      "ms": 137.707
+    },
+    {
+      "tool": "context_search",
+      "ms": 122.952
+    },
+    {
+      "tool": "conversation_add_message",
+      "ms": 16.101
+    },
+    {
+      "tool": "conversation_create",
+      "ms": 2.323
+    },
+    {
+      "tool": "context_search",
+      "ms": 125.876
+    },
+    {
+      "tool": "context_search",
+      "ms": 101.639
+    },
+    {
+      "tool": "conversation_add_message",
+      "ms": 8.358
+    },
+    {
+      "tool": "conversation_create",
+      "ms": 1.93
+    },
+    {
+      "tool": "context_search",
+      "ms": 103.455
+    },
+    {
+      "tool": "context_search",
+      "ms": 135.366
+    },
+    {
+      "tool": "conversation_add_message",
+      "ms": 6.137
+    },
+    {
+      "tool": "conversation_create",
+      "ms": 3.377
+    },
+    {
+      "tool": "context_search",
+      "ms": 128.801
+    },
+    {
+      "tool": "context_search",
+      "ms": 114.291
+    },
+    {
+      "tool": "conversation_add_message",
+      "ms": 8.383
+    },
+    {
+      "tool": "conversation_create",
+      "ms": 3.854
+    },
+    {
+      "tool": "context_search",
+      "ms": 142.437
+    },
+    {
+      "tool": "conversation_add_message",
+      "ms": 1.772
+    },
+    {
+      "tool": "conversation_create",
+      "ms": 2.385
+    },
+    {
+      "tool": "context_search",
+      "ms": 129.058
+    },
+    {
+      "tool": "conversation_add_message",
+      "ms": 10.404
+    },
+    {
+      "tool": "conversation_create",
+      "ms": 1.461
+    },
+    {
+      "tool": "context_search",
+      "ms": 151.926
+    },
+    {
+      "tool": "conversation_add_message",
+      "ms": 1.781
+    },
+    {
+      "tool": "conversation_create",
+      "ms": 3.947
+    },
+    {
+      "tool": "context_search",
+      "ms": 134.274
+    },
+    {
+      "tool": "conversation_add_message",
+      "ms": 1.597
+    },
+    {
+      "tool": "datapack_metrics",
+      "ms": 4.298
+    }
+  ]
+}

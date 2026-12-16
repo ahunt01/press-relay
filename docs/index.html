@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Watch two support agents pass a verified print repair between shifts, then inspect the 40 recorded tickets.">
+<title>Press Relay · Demo and evidence</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142f37;--quiet:#4e6269;--paper:#faf9f4;--line:#d3dbd6;--mint:#d5f4e2;--green:#006454;--orange:#f46239}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif}
+header,main,footer{width:min(1320px,92%);margin:auto}
+header,.bar,.brand,.meta,.jump,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.bar,footer{justify-content:space-between}
+header{padding:17px 0;border-bottom:1px solid var(--line)}
+.brand{font-size:21px;font-weight:750;letter-spacing:-.7px;gap:8px}
+.brand svg{width:37px}
+a{color:var(--green);font-weight:650;text-underline-offset:3px}
+.action{background:var(--ink);color:white;padding:10px 15px;border-radius:8px;text-decoration:none;font-size:15px}
+.action:hover{background:var(--green)}
+.action span{margin-left:10px;color:var(--mint)}
+h1,h2,p{margin:0}
+h1{font:normal clamp(35px,4.6vw,62px)/1.04 Georgia,serif;letter-spacing:-.042em;margin:11px 0 12px}
+h2{font-size:20px;line-height:1.15;letter-spacing:-.5px}
+.intro{padding:30px 0 23px}
+.intro p{font-size:18px;color:var(--quiet);max-width:900px}
+.kicker,time,.meta{font:600 13px/1.45 Consolas,monospace;letter-spacing:.085em;text-transform:uppercase}
+.kicker{color:var(--green)}
+.kicker:before{content:"";display:inline-block;height:9px;width:9px;background:var(--orange);border-radius:2px;margin-right:8px}
+.screen{display:grid;grid-template-columns:minmax(0,1fr) 305px;gap:22px;align-items:stretch}
+.player{position:relative;align-self:start;background:#0b2027;overflow:hidden;border-radius:12px;box-shadow:0 1px 2px #122f3922}
+video{display:block;aspect-ratio:8/5;width:100%;height:auto;background:#102b34}
+button{cursor:pointer;border:0;font:inherit;color:inherit;text-align:left;background:none}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #d4491e;outline-offset:3px}
+#start{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:12px;padding:15px 22px;background:#102b34;color:white;box-shadow:0 4px 27px #102b3460;border-radius:50px;font-size:17px;font-weight:650;white-space:nowrap}
+#start[hidden]{display:none}
+#start:before{content:"";border-left:15px solid #ff855d;border-block:9px solid transparent}
+#start:hover{background:var(--green)}
+.rail{display:flex;flex-direction:column;gap:9px;min-width:0}
+.rail .bar{padding:3px 7px 5px}
+.rail .bar span{font-size:14px;color:var(--quiet)}
+.jump{border-top:1px solid var(--line);flex:1;display:grid;grid-template-columns:50px 1fr;gap:10px;padding:10px 8px;width:100%;align-content:center}
+.jump span{font-size:14px;color:var(--quiet);line-height:1.38}
+.jump b{font-size:16px;display:block;color:var(--ink);margin-bottom:3px}
+time{letter-spacing:0;color:var(--green);align-self:start;padding-top:2px;font-variant-numeric:tabular-nums}
+.jump:hover,.cue:hover{background:#e8f2e9}
+.jump[aria-current=true]{background:var(--mint);box-shadow:inset 4px 0 var(--green);border-color:transparent;border-radius:5px}
+.status{display:flex;flex-wrap:wrap;gap:7px 17px;justify-content:space-between;align-items:center;font-size:14px;margin:11px 0 0;color:var(--quiet)}
+#now{font-weight:650;color:var(--ink);font-variant-numeric:tabular-nums}
+.status a{white-space:nowrap}
+details{margin:24px 0 26px;border-block:1px solid var(--line)}
+summary{font-weight:650;padding:15px 0;cursor:pointer}
+.cue{display:grid;grid-template-columns:52px minmax(105px,145px) 1fr;border-top:1px solid var(--line);padding:11px 8px;gap:12px;width:100%;font-size:15px}
+.cue[aria-current=true]{background:var(--mint)}
+.results{background:#112f36;color:#f7f7ec;padding:27px 31px;border-radius:12px;display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:26px}
+.results div+div{border-left:1px solid #638086;padding-left:27px}
+.results strong{display:block;font:normal 40px/1.2 Georgia,serif;color:#b8f3d7;letter-spacing:-1.5px;margin-bottom:6px}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin:28px 0 34px}
+.notes p{margin-top:10px;color:var(--quiet)}
+footer{border-top:1px solid var(--line);padding:21px 0 33px;font-size:14px;color:var(--quiet)}
+#warning{padding:10px 15px;background:#ffebde;color:#783619}
+@media(max-width:1030px){
+.screen{grid-template-columns:1fr}.rail{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.rail .bar{grid-column:1/-1}.jump{padding:10px 8px}.intro{padding:23px 0 18px}
+}
+@media(max-width:660px){
+header,main,footer{width:92%}.brand{font-size:17px;gap:5px}.brand svg{width:29px}
+header{padding:13px 0;gap:10px}.action{font-size:13px;padding:9px 10px}.action span{margin-left:2px}
+h1{font-size:36px;line-height:1.06}.intro p{font-size:16px}.kicker{font-size:11px}
+.rail,.notes,.results{grid-template-columns:1fr}.notes{gap:22px}.jump{padding:11px 9px}
+.results{gap:16px;padding:18px 20px}.results strong{font-size:35px}
+.results div+div{border:0;border-top:1px solid #638086;padding:14px 0 0}
+.cue{grid-template-columns:45px 1fr;gap:5px 7px}.cue span{grid-column:2}
+.status{font-size:13px;gap:4px 9px}#start{font-size:14px;padding:12px 18px}
+}
+</style>
+</head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 40 38" aria-hidden="true"><path d="M2 25 18 17 36 26 20 35Z" fill="#087766"/><path d="M2 18 18 10 36 19 20 28Z" fill="#19303a" stroke="#faf9f4" stroke-width="2"/><path d="M2 11 18 3 36 12 20 21Z" fill="#f46239" stroke="#faf9f4" stroke-width="2"/><path d="M12 11 18 8 25 12" fill="none" stroke="white" stroke-width="2"/></svg>Press Relay</div><a class="action" href="./report.html">Explore 40 tickets <span aria-hidden="true">→</span></a></header>
+<main>
+<section class="intro">
+<div class="kicker">ContextCon · Agentic support · Demo</div>
+<h1>Can the next shift reuse a fix?</h1>
+<p>Two support agents share a repair through Meko. The second agent checks the new mailing file before it releases a single label.</p>
+</section>
+<div class="screen">
+<div>
+<div class="player">
+<video controls playsinline preload="metadata" poster="./overview.png" aria-label="Press Relay captioned walkthrough" aria-describedby="description" src="./walkthrough.mp4"></video>
+<button hidden id="start">Play walkthrough</button>
+</div>
+<p id="warning" hidden>Playback is unavailable here. Open the MP4 or read the transcript below.</p>
+<div class="status"><span id="now">01 / 12 · Print support</span><span id="description">1 min 18 sec · Silent with captions</span><a href="./walkthrough.mp4">Open MP4</a></div>
+</div>
+<nav aria-label="Video chapters" class="rail">
+<div class="bar"><h2>Jump to a moment</h2><span>05 chapters</span></div>
+<button class="jump" type="button" data-cue="0.0"><time>00:00</time><span><b>The broken import</b>Six fields collapse into one.</span></button>
+<button class="jump" type="button" data-cue="11.4"><time>00:11</time><span><b>Teach the next shift</b>The morning agent saves an approved repair.</span></button>
+<button class="jump" type="button" data-cue="18.68"><time>00:19</time><span><b>Reuse it safely</b>A different agent tests the fix on a new file.</span></button>
+<button class="jump" type="button" data-cue="45.36"><time>00:45</time><span><b>When to stop</b>A similar file fails the check and stays on hold.</span></button>
+<button class="jump" type="button" data-cue="58.72"><time>00:59</time><span><b>Compare both runs</b>Look at steps, timing and the cost estimate.</span></button>
+</nav>
+</div>
+<details>
+<summary>Read the transcript or jump to a caption</summary>
+<button class="cue" type="button" data-cue="0.0"><time>00:00</time><b>Print support</b><span>One bad import can put a whole print run on hold. Can the next shift use a fix from this morning?</span></button>
+<button class="cue" type="button" data-cue="4.92"><time>00:05</time><b>First visit</b><span>In ticket PR-310, six columns appear as one. The morning agent searches local Meko and tests six possible repairs.</span></button>
+<button class="cue" type="button" data-cue="11.4"><time>00:11</time><b>Teach the fix</b><span>Only the pipe reader passes. After a scripted approval, the agent saves the repair in Meko and shares it with the next shift.</span></button>
+<button class="cue" type="button" data-cue="18.68"><time>00:19</time><b>New session</b><span>A different file arrives on the evening shift. Meko finds the earlier repair. The second agent checks it against the new file.</span></button>
+<button class="cue" type="button" data-cue="25.52"><time>00:26</time><b>Check again</b><span>The trace shows a fresh search, one proposal and a new preview. Every mailing reference must be unique.</span></button>
+<button class="cue" type="button" data-cue="32.56"><time>00:33</time><b>Inspect a label</b><span>Click through the proof. Leading zeroes survive because postcodes stay as text.</span></button>
+<button class="cue" type="button" data-cue="37.4"><time>00:37</time><b>Older exports</b><span>An older Windows export needs its own repair. The link below the result points to the ticket that taught it.</span></button>
+<button class="cue" type="button" data-cue="45.36"><time>00:45</time><b>Hold a file</b><span>Here the file also uses vertical bars, but the headings conflict. The earlier fix fails the check. No label is released.</span></button>
+<button class="cue" type="button" data-cue="52.32"><time>00:52</time><b>Measured run</b><span>The test used 40 synthetic tickets. All 30 repeat tickets reused a fix. The two agents held four malformed files for review.</span></button>
+<button class="cue" type="button" data-cue="58.72"><time>00:59</time><b>Control run</b><span>Each file ran twice in separate Meko workspaces. Each method went first on 15 repeat visits. Timing varied with machine load.</span></button>
+<button class="cue" type="button" data-cue="65.48"><time>01:05</time><b>Work per ticket</b><span>Median steps fell from 14 to 5. The context figure estimates text reviewed at four characters per token. No paid model ran.</span></button>
+<button class="cue" type="button" data-cue="71.88"><time>01:12</time><b>Press Relay</b><span>Both methods produced the same 216 labels. Meko shared the repairs. The mailing rows stayed out of shared memory.</span></button>
+</details>
+<section class="results" aria-label="Results of the paired test">
+<div><strong>14 → 5</strong>Median steps per repeat ticket, comparing isolated work with shared repairs.</div>
+<div><strong>30 of 30</strong>Repeat tickets used a repair taught by the other shift.</div>
+<div><strong>4 held</strong>Both agents’ workflows stopped every malformed file from reaching print.</div>
+</section>
+<section class="notes">
+<div><h2>How to check a decision</h2>
+<p>Open the <a href="./report.html">interactive report</a>. Compare the first and repeat visits for the one-column import. Ticket PR-316 links back to PR-310. Open the steps to see why a fresh check was still required.</p></div>
+<div><h2>What the test measured</h2>
+<p>The agents used local Meko, deterministic rules, synthetic tickets and scripted approvals. Timing varied with load. Token estimates describe text reviewed. No model was billed. This page replays a recorded experiment.</p></div>
+</section>
+</main>
+<footer><span>Press Relay · Built with OpenAI Codex assistance</span><a href="#top">Back to the video ↑</a></footer>
+<script>
+const video=document.querySelector('video'),start=document.querySelector('#start')
+const buttons=Array.from(document.querySelectorAll('[data-cue]'))
+const cues=buttons.filter(el=>el.classList.contains('cue'))
+function update(){
+ const t=video.currentTime
+ for (const list of [cues,buttons.filter(el=>el.classList.contains('jump'))]){
+  const active=list.reduce((prev,b)=>Number(b.dataset.cue)<=t+.001?b:prev,list[0])
+  for(const b of list)b.setAttribute('aria-current',String(b===active))
+  if(list===cues)document.querySelector('#now').textContent=String(cues.indexOf(active)+1).padStart(2,'0')+' / 12 · '+active.querySelector('b').textContent
+ }
+}
+function showError(){start.hidden=true;document.querySelector('#warning').hidden=false}
+function play(){
+ start.hidden=true
+ video.play().catch(error=>{if(error.name==='NotSupportedError')showError()})
+}
+video.addEventListener('error',showError)
+if(video.error)showError()
+else start.hidden=false
+start.onclick=play
+for(const b of buttons)b.addEventListener('click',()=>{
+ video.currentTime=Number(b.dataset.cue)
+ if(video.getBoundingClientRect().top<0||video.getBoundingClientRect().bottom>innerHeight)video.scrollIntoView({block:'center'})
+ play()
+ update()
+})
+for(const event of ['seeked','timeupdate','loadedmetadata'])video.addEventListener(event,update)
+video.addEventListener('play',()=>{start.hidden=true})
+video.addEventListener('ended',()=>{start.hidden=false;start.textContent='Replay walkthrough'})
+update()
+</script>
+</body></html>
