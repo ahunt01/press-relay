@@ -1,9 +1,0 @@
-# Preserve exact CRLF records and checksums in the synthetic print proofs.
-*.csv -text
-*.png -text
-*.html text eol=lf
-*.py text eol=lf
-*.md text eol=lf
-*.json text eol=lf
-*.mp4 -text
-*.zip -text
